@@ -10,3 +10,5 @@ speedtest-fastnet.png
 
 # design-review screenshots and reports
 .gstack
+dist
+.wrangler
