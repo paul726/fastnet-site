@@ -1,0 +1,28 @@
+# FastNet
+
+> FastNet gets a Mac or Windows PC online through an iPhone's regular cellular data instead of the carrier's throttled hotspot (tethering) allowance. A free iPhone companion app, ProxyDeck, relays the computer's traffic so it leaves the phone as the phone's own data rather than as tethered data. One-time purchase of $29, no subscription, covering both the Mac and Windows apps.
+
+Key facts:
+- The problem it solves: most phone plans give the phone unlimited or large high-speed data but cap hotspot data at a small monthly allowance, then throttle tethered traffic once it is used up — often to a few hundred kilobits per second — while the phone's own data stays fast.
+- Measured on the developer's T-Mobile line with the hotspot allowance used up: 0.21 Mbps through the hotspot versus 306 Mbps through FastNet, same SIM, on a Mac. T-Mobile is the only carrier measured so far; other carriers will differ.
+- Platforms: macOS on Apple Silicon, Windows 10/11, and iPhone (the free ProxyDeck app). iPhone only — no Android.
+- How it connects: Mac over a USB cable or a direct Wi-Fi link; Windows joins the iPhone's Wi-Fi and pairs with a QR code once.
+- Pricing: free for the first 2 hours of connected time with no account, then a single $29 license (one-time, not a subscription).
+- Limits: the iPhone app must stay open on screen while connected; it does not change a mobile plan's terms, and how a carrier accounts for traffic is the carrier's decision.
+
+## Product
+- Home: https://getfastnet.com/
+- FastNet for Windows: https://getfastnet.com/windows
+- ProxyDeck setup and support: https://getfastnet.com/proxydeck
+
+## Guides
+- How to make your iPhone hotspot faster: https://getfastnet.com/blog/make-iphone-hotspot-faster
+- Unlimited data but a slow hotspot, explained: https://getfastnet.com/blog/unlimited-data-but-hotspot-slow
+- No Wi-Fi? Get your laptop online with an iPhone: https://getfastnet.com/blog/laptop-internet-no-wifi-iphone
+- Use iPhone data on a Mac: https://getfastnet.com/blog/use-iphone-data-on-mac
+- Use iPhone data on a Windows PC: https://getfastnet.com/blog/use-iphone-data-on-windows-pc
+- Why your iPhone hotspot slows after the allowance: https://getfastnet.com/blog/iphone-hotspot-throttle-fix
+
+## Alternatives
+- FastNet as a PairVPN alternative (Mac and Windows + iPhone): https://getfastnet.com/pairvpn-alternative
+- FastNet as a PdaNet alternative for iPhone: https://getfastnet.com/pdanet-alternative

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlimited Data but a Slow Hotspot? Why, and the Catch (2026)</title>
+<meta name="description" content="You pay for unlimited data, yet your hotspot crawls. That is because unlimited phone data and unlimited hotspot are two different things on almost every US plan. Here is the fine print, why upgrading rarely fixes it, and the one way around it.">
+<link rel="canonical" href="https://getfastnet.com/blog/unlimited-data-but-hotspot-slow">
+
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%233b82f6"/><path d="M14 50 L50 14 L34 50 L30 36 Z" fill="white"/></svg>'>
+
+<meta property="og:title" content="Unlimited Data but a Slow Hotspot? Why, and the Catch (2026)">
+<meta property="og:description" content="Unlimited phone data and unlimited hotspot are two different things on almost every US plan. Here is the fine print, why upgrading rarely fixes it, and the one way around it.">
+<meta property="og:url" content="https://getfastnet.com/blog/unlimited-data-but-hotspot-slow">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://getfastnet.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "You Have Unlimited Data but a Slow Hotspot? Here's the Catch",
+  "description": "Unlimited phone data and unlimited hotspot are two different things on almost every US plan. Here is the fine print, why upgrading rarely fixes it, and the one way around it.",
+  "author": { "@type": "Person", "name": "Paul Jiang" },
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "image": "https://getfastnet.com/og.png",
+  "mainEntityOfPage": "https://getfastnet.com/blog/unlimited-data-but-hotspot-slow",
+  "publisher": {
+    "@type": "Organization",
+    "name": "FastNet",
+    "logo": { "@type": "ImageObject", "url": "https://getfastnet.com/og.png" }
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "If my data is unlimited, why is my hotspot slow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because “unlimited data” and “unlimited hotspot” are separate things. Almost every US unlimited plan gives the phone unlimited high-speed data but caps hotspot (tethering) at a set amount of high-speed gigabytes per month. After that cap the hotspot is throttled, often to a few hundred kilobits per second, even though the phone's own data keeps running at full speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does unlimited data include hotspot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It includes hotspot, but usually not at full speed for the whole month. The plan's full-speed hotspot is a monthly allowance; once it is used, hotspot continues only at a heavily reduced speed. The phone's own browsing is not affected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will upgrading to a plan with more hotspot fix it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It raises the cap, but it rarely removes it. Higher tiers give more high-speed hotspot gigabytes and then throttle, and hotspot traffic is usually first to be slowed when a tower is busy. You pay more for a larger allowance, not for the same full speed the phone itself gets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get full speed on my laptop without buying more hotspot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Have the laptop's traffic leave the phone as the phone's own data rather than as tethered data, so it draws on the unlimited full-speed bucket instead of the capped hotspot one. An app like FastNet does this: a companion app on the iPhone relays the computer's traffic out as the phone's own."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg: #0a0a0a; --surface: #141414; --border: #222;
+  --text: #e8e8e8; --text2: #888; --text3: #cfcfcf; --accent: #3b82f6; --green: #22c55e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+nav { padding: 20px 0; border-bottom: 1px solid var(--border); }
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; text-decoration: none; color: var(--text); }
+.logo span { color: var(--accent); }
+nav .links a { color: var(--text2); text-decoration: none; font-size: 14px; margin-left: 20px; }
+nav .links a:hover { color: var(--text); }
+
+article { padding: 56px 0 40px; }
+article .meta { color: var(--text2); font-size: 13px; margin-bottom: 18px; }
+article h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.18; margin-bottom: 22px; }
+article h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.3; margin: 44px 0 14px; }
+article h3 { font-size: 19px; font-weight: 600; margin: 28px 0 10px; }
+article p { color: var(--text3); font-size: 17px; margin-bottom: 16px; }
+article ul, article ol { color: var(--text3); font-size: 17px; margin: 0 0 16px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--text); }
+article a { color: var(--accent); text-decoration: none; }
+article a:hover { text-decoration: underline; }
+article code { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: 14px; }
+.lede { font-size: 19px; color: var(--text); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text3); vertical-align: top; }
+th { color: var(--text); font-weight: 600; }
+.cta { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; margin: 36px 0; }
+.cta h3 { margin-top: 0; color: var(--text); }
+.cta .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 10px; padding: 12px 20px; font-weight: 700; margin-top: 10px; }
+.cta .btn:hover { opacity: .92; text-decoration: none; }
+.note { color: var(--text2); font-size: 14px; }
+footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--text2); font-size: 14px; text-align: center; }
+footer a { color: var(--text2); text-decoration: none; margin: 0 12px; }
+footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<script src="/price.js"></script>
+
+<nav>
+  <div class="container">
+    <a href="/" class="logo">Fast<span>Net</span></a>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </div>
+</nav>
+
+<article>
+  <div class="container">
+    <div class="meta">November 28, 2026 &middot; 5 min read</div>
+    <h1>You have unlimited data but a slow hotspot. Here's the catch</h1>
+    <p class="lede">You pay for an unlimited plan. The phone in your hand loads everything instantly. Then you tether a laptop and it crawls. Nothing is broken, and you are not imagining it: on almost every US plan, &ldquo;unlimited data&rdquo; and &ldquo;unlimited hotspot&rdquo; are two different products, and you only bought the first one.</p>
+
+    <h2>The two buckets your plan actually has</h2>
+    <p>An unlimited plan gives the <strong>phone itself</strong> unlimited high-speed data. Hotspot &mdash; the data a tethered laptop or tablet uses &mdash; comes out of a <strong>separate, smaller bucket</strong>: a set number of high-speed gigabytes per month. While that hotspot bucket has gigabytes left, tethering is fast. The moment it runs dry, the carrier throttles hotspot traffic, often to a few hundred kilobits per second, while the phone's own browsing keeps running at full speed on the unlimited bucket beside it.</p>
+    <p>That is the whole trick. The word &ldquo;unlimited&rdquo; on the plan refers to the phone. The hotspot has a number, and it is in the fine print.</p>
+
+    <h2>What the big three actually give</h2>
+    <p>Exact figures change with each plan refresh, so check your own plan's page, but the shape is the same everywhere: a block of full-speed hotspot gigabytes, then a throttle.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Carrier (unlimited tier)</th><th>Full-speed hotspot, then throttled</th></tr>
+      <tr><td>T-Mobile</td><td>A set block of high-speed hotspot GB, then slowed. <a href="/blog/t-mobile-hotspot-throttling-fix">Details</a>.</td></tr>
+      <tr><td>AT&amp;T</td><td>A high-speed hotspot allowance, then cut to low speed. <a href="/blog/att-hotspot-throttling-fix">Details</a>.</td></tr>
+      <tr><td>Verizon</td><td>Premium hotspot GB on higher tiers, then throttled. <a href="/blog/verizon-hotspot-throttling-fix">Details</a>.</td></tr>
+      <tr><td>Prepaid / MVNO</td><td>Often a smaller block, or no high-speed hotspot at all. <a href="/blog/prepaid-hotspot-limits">Details</a>.</td></tr>
+    </table></div>
+    <p>So when the laptop is slow but the phone is fast, you have not hit a bug or a bad signal. You have hit the end of the hotspot bucket while the unlimited bucket is still full.</p>
+
+    <h2>Why &ldquo;just upgrade the plan&rdquo; doesn't really fix it</h2>
+    <p>The obvious move is to pay for a tier with more hotspot. It helps, but it does not change the shape of the deal:</p>
+    <ul>
+      <li>A bigger tier gives <strong>more</strong> high-speed hotspot gigabytes, then throttles all the same. You have moved the cliff, not removed it.</li>
+      <li>Hotspot traffic is usually <strong>first to be slowed</strong> when a tower is congested, even before the cap, because carriers deprioritize tethered data.</li>
+      <li>You are paying more every month for a larger allowance of the thing the phone already gets for free: full-speed data.</li>
+    </ul>
+
+    <h2>The part that isn't a plan upgrade</h2>
+    <p>Here is the gap worth noticing. The phone's unlimited bucket is <em>right there</em>, fast, unthrottled, and already paid for. The only reason the laptop can't use it is that the carrier can tell the laptop's traffic apart from the phone's and meters it differently.</p>
+    <p>Close that gap and the problem disappears: send the laptop's traffic out of the phone the <strong>same way the phone's own traffic leaves</strong>, so there is nothing to single out, and it draws on the unlimited full-speed bucket instead of the capped hotspot one. That is what <a href="/">FastNet</a> does. A free app on the iPhone (ProxyDeck) relays the computer's traffic as the phone's own data. On one T-Mobile line with the hotspot allowance used up, the laptop went from <strong>0.21 Mbps</strong> on the hotspot to <strong>306 Mbps</strong> through FastNet, a minute apart on the same SIM. T-Mobile is the only carrier we have measured, and this does not change your plan's terms; it changes which bucket the laptop's traffic comes from.</p>
+
+    <div class="cta">
+      <h3>Use the unlimited bucket you already pay for</h3>
+      <p>FastNet gets a Mac or Windows PC online through your iPhone at the phone's own speed, not the throttled hotspot speed. Free for the first 2 hours of connected time, no account. Then $29 once, covering both the Mac and Windows apps.</p>
+      <a class="btn" href="/">See how FastNet works &rarr;</a>
+    </div>
+
+    <p class="note">Written by the FastNet developer. Plan details change often and vary by region; check your own carrier's current terms. Speed figures are from the developer's own T-Mobile line; other carriers will differ. FastNet does not change your mobile plan, and how a carrier accounts for traffic is the carrier's decision.</p>
+
+    <h2>FAQ</h2>
+    <h3>If my data is unlimited, why is my hotspot slow?</h3>
+    <p>Because unlimited data and unlimited hotspot are separate. The plan gives the phone unlimited high-speed data but caps hotspot at a set number of high-speed gigabytes a month; after that, hotspot is throttled while the phone's own data keeps full speed.</p>
+    <h3>Does unlimited data include hotspot?</h3>
+    <p>It includes hotspot, but usually not at full speed all month. Full-speed hotspot is a monthly allowance; after it, hotspot continues only slowly.</p>
+    <h3>Will upgrading to more hotspot fix it?</h3>
+    <p>It raises the cap but rarely removes it, and hotspot is still first to be throttled on a busy tower. You pay more for a bigger allowance, not for the phone's own full speed.</p>
+    <h3>How do I get full speed on my laptop without buying more hotspot?</h3>
+    <p>Send the laptop's traffic out as the phone's own data, so it uses the unlimited bucket. That is what <a href="/">FastNet</a> does.</p>
+
+    <h2>The short version</h2>
+    <p>&ldquo;Unlimited&rdquo; is the phone's data, not the hotspot's. The hotspot has a monthly high-speed cap, and after it the carrier throttles tethered traffic while the phone stays fast. Upgrading moves the cap; it doesn't remove it. The way to the phone's own speed on a laptop is to stop the traffic looking like tethering at all &mdash; which is what <a href="/">FastNet</a> is built to do.</p>
+    <p class="note">Related: <a href="/blog/make-iphone-hotspot-faster">How to make your iPhone hotspot faster</a> &middot; <a href="/blog/iphone-hotspot-throttle-fix">Why your hotspot slows after the allowance</a> &middot; <a href="/blog/prepaid-hotspot-limits">Prepaid hotspot limits</a>.</p>
+  </div>
+</article>
+
+<footer>
+  <div class="container">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="mailto:pjiang726@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<script src="/ref.js"></script>
+</body>
+</html>

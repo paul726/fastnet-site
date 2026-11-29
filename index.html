@@ -33,7 +33,7 @@
   "name": "FastNet",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 13+, Windows 10, Windows 11",
-  "description": "FastNet Connect for Mac and Windows works with the Mac Bridge mode of ProxyDeck for iPhone to route the computer's traffic through the iPhone's cellular connection.",
+  "description": "FastNet gets a Mac or Windows PC online through an iPhone's regular cellular data instead of the carrier's throttled hotspot allowance. A free iPhone app, ProxyDeck, relays the computer's traffic so it leaves the phone as the phone's own data rather than as tethered data. One-time $29, no subscription, covering both the Mac and Windows apps.",
   "offers": {
     "@type": "Offer",
     "price": "29.00",
@@ -146,6 +146,14 @@ h3 { font-size: 18px; line-height: 1.35; font-weight: 650; }
 .why div { padding: 24px 0; border-top: 1px solid var(--border); }
 .why p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
 
+/* Use cases */
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.case { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; text-decoration: none; color: var(--text); transition: border-color .15s ease-out, background-color .15s ease-out; }
+.case:hover { border-color: var(--border-2); background: var(--surface-2); color: var(--text); }
+.case h3 { font-size: 16.5px; }
+.case p { color: var(--muted); font-size: 14.5px; margin-top: 7px; }
+.case .go { color: var(--accent); font-size: 14px; font-weight: 650; margin-top: 13px; display: inline-block; }
+
 /* Pricing */
 .pricing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: start; }
 .includes { list-style: none; margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
@@ -207,7 +215,7 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
   .lede { font-size: 17px; }
   .actions { flex-direction: column; }
   .button { width: 100%; }
-  .proof, .why, .includes, .platforms { grid-template-columns: 1fr; }
+  .proof, .why, .includes, .platforms, .cases { grid-template-columns: 1fr; }
   .shot { flex-direction: column; align-items: center; gap: 28px; }
   .shot-mac-wrap { margin-top: 0; order: -1; }
   .shot-mac { width: 260px; }
@@ -370,6 +378,62 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
         <p>One-time purchase that covers Mac and Windows. No subscription. Stop paying $10-25/month extra for hotspot data you already have.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="uses" aria-labelledby="uses-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">When it helps</p>
+      <h2 id="uses-title">The moments people reach for it</h2>
+    </div>
+    <div class="cases">
+      <a class="case" href="/blog/unlimited-data-but-hotspot-slow">
+        <h3>Unlimited plan, slow hotspot</h3>
+        <p>The phone flies, the laptop crawls. Unlimited data and unlimited hotspot aren't the same thing &mdash; here's the catch, and the way past it.</p>
+        <span class="go">Read the guide &rarr;</span>
+      </a>
+      <a class="case" href="/blog/laptop-internet-no-wifi-iphone">
+        <h3>No Wi-Fi anywhere</h3>
+        <p>A car, a park, a new place before the internet's installed. Your iPhone is already online &mdash; get the laptop on it at full speed.</p>
+        <span class="go">Read the guide &rarr;</span>
+      </a>
+      <a class="case" href="/blog/hotel-wifi-slow-use-cellular-laptop">
+        <h3>Hotel Wi-Fi: slow or one device</h3>
+        <p>Skip the per-device login and the shared network. If the room has signal, put the laptop on your own cellular instead.</p>
+        <span class="go">Read the guide &rarr;</span>
+      </a>
+      <a class="case" href="/blog/make-iphone-hotspot-faster">
+        <h3>Make a slow hotspot faster</h3>
+        <p>Eight real fixes for a sluggish hotspot &mdash; and how to tell a setup problem from a carrier throttle no setting can fix.</p>
+        <span class="go">Read the guide &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="need-it" aria-labelledby="need-it-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Straight answer</p>
+      <h2 id="need-it-title">FastNet, or just the iPhone's hotspot?</h2>
+      <p class="intro">If your plan's hotspot allowance isn't used up, the iPhone's built-in Personal Hotspot is fast and free &mdash; use it. FastNet is for the other times.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr><td></td><th scope="col">Just Personal Hotspot</th><th scope="col">FastNet</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hotspot allowance still left this month</th><td>Fast, and free. Use it.</td><td>Not needed yet.</td></tr>
+          <tr><th scope="row">Allowance used up</th><td>Throttled, often under 1 Mbps.</td><td>The phone's own full speed.</td></tr>
+          <tr><th scope="row">Plan with little or no hotspot</th><td>Barely usable.</td><td>The phone's own full speed.</td></tr>
+          <tr><th scope="row">Setup</th><td>Built in.</td><td>Two apps, pair once.</td></tr>
+          <tr><th scope="row">Cost</th><td>Included in your plan.</td><td>$29 once, 2 hours free to test.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Not sure which case you're in? The <a href="#proof">speed test above</a> takes a minute: if the phone is fast and the laptop is slow in the same spot, your hotspot is throttled.</p>
   </div>
 </section>
 
