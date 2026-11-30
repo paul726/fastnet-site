@@ -24,7 +24,7 @@
   "description": "Every Proxy is an Android app for sharing a phone's connection with other devices. There is no direct iPhone version, and iOS can't work the same way. Here is why, and what actually gets a computer online through an iPhone.",
   "author": { "@type": "Person", "name": "Paul Jiang" },
   "datePublished": "2026-11-28",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-11-29",
   "image": "https://getfastnet.com/og.png",
   "mainEntityOfPage": "https://getfastnet.com/blog/every-proxy-for-iphone",
   "publisher": {
@@ -109,6 +109,33 @@ th { color: var(--text); font-weight: 600; }
 footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--text2); font-size: 14px; text-align: center; }
 footer a { color: var(--text2); text-decoration: none; margin: 0 12px; }
 footer a:hover { color: var(--text); }
+/* Answer box and download buttons (behaviour in /blog-cta.js) */
+.fn-qa { background: #0e1524; border: 1px solid #24365a; border-radius: 14px; padding: 22px 24px 20px; margin: 6px 0 30px; }
+.fn-qa .fn-k { color: #8ab4ff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.fn-qa .fn-a { color: #e8e8e8; font-size: 17px; line-height: 1.55; margin-bottom: 10px; }
+.fn-proof { display: flex; gap: 10px; margin: 16px 0 6px; }
+.fn-proof div { flex: 1; background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 10px 14px; }
+.fn-proof b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.fn-proof b small { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+.fn-proof .bad b { color: #f87171; }
+.fn-proof .good b { color: #22c55e; }
+.fn-proof span { display: block; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+.fn-qa .fn-cap, .fn-fine { color: #888; font-size: 13.5px; line-height: 1.5; margin-bottom: 0; }
+.fn-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+.fn-btns .fn-btn, #fn-bar .fn-btn { display: inline-block; background: #3b82f6; color: #fff; text-decoration: none; border: 1px solid #3b82f6; border-radius: 10px; padding: 12px 20px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.fn-btns .fn-btn.alt { background: transparent; border-color: #2f3b52; color: #e8e8e8; font-weight: 600; }
+.fn-btns .fn-btn:hover, #fn-bar .fn-btn:hover { opacity: .92; text-decoration: none; }
+.fn-btns .fn-btn.alt:hover { border-color: #4b5d80; opacity: 1; }
+.fn-next { background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; color: #cfcfcf; font-size: 15px; line-height: 1.55; }
+.fn-next strong { color: #e8e8e8; }
+.fn-next ol { font-size: 15px; margin: 8px 0 8px 20px; }
+.fn-next li { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .fn-qa { padding: 18px 16px 16px; }
+  .fn-qa .fn-a { font-size: 16px; }
+  .fn-btns .fn-btn { flex: 1 1 100%; text-align: center; }
+  .fn-proof b { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -128,6 +155,16 @@ footer a:hover { color: var(--text); }
   <div class="container">
     <div class="meta">November 28, 2026 &middot; 4 min read</div>
     <h1>Is there an Every Proxy for iPhone?</h1>
+    <aside class="fn-qa" aria-label="The short answer">
+      <p class="fn-k">The short answer</p>
+      <p class="fn-a">No. Every Proxy is an Android app, and iOS does not allow the two things it depends on.</p>
+      <p class="fn-a">For the usual goal, a computer online through the phone&rsquo;s data, FastNet is the iPhone way: ProxyDeck on the phone, FastNet Connect on the Mac or Windows PC, and no proxy settings to type.</p>
+      <div class="fn-btns">
+        <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="fn-btn alt" href="/windows" data-download="windows">Download for Windows</a>
+      </div>
+      <p class="fn-fine">Free for your first 2 hours of connected time, no card or email. Then $29 once for Mac and Windows together, with a 30-day refund. Needs an Apple Silicon Mac or a Windows 10/11 PC, plus the free <a href="https://apps.apple.com/app/id6777330755">ProxyDeck</a> app on your iPhone.</p>
+    </aside>
     <p class="lede">Short answer: no, and not because nobody has written one. Every Proxy is an Android app, and the things it relies on are exactly the things iOS does not allow. If you switched to an iPhone and went looking for it, here is why it is missing, and what does the same job the iPhone way.</p>
 
     <h2>What Every Proxy does on Android</h2>
@@ -168,7 +205,11 @@ footer a:hover { color: var(--text); }
     <div class="cta">
       <h3>The iPhone way to use your phone's data on a computer</h3>
       <p>FastNet gets a Mac or Windows PC online through your iPhone at the phone's own speed, no proxy settings to type. Free for the first 2 hours of connected time, no account. Then $29 once, covering both apps.</p>
-      <a class="btn" href="/">See how FastNet works &rarr;</a>
+      <div class="fn-btns">
+        <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="fn-btn alt" href="/windows" data-download="windows">Download for Windows</a>
+      </div>
+      <p class="fn-fine"><a href="/">See how FastNet works</a> &middot; <a href="/#demo">Watch the 84-second setup</a></p>
     </div>
 
     <p class="note">Written by the FastNet developer. Every Proxy is named only to describe the Android tool people compare against; FastNet is not affiliated with it. Speed figures are from the developer's own T-Mobile line; other carriers will differ.</p>
@@ -196,5 +237,6 @@ footer a:hover { color: var(--text); }
 </footer>
 
 <script src="/ref.js"></script>
+<script src="/blog-cta.js"></script>
 </body>
 </html>

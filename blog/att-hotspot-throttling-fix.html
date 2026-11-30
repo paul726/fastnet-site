@@ -55,6 +55,33 @@ th { color: var(--text); font-weight: 600; }
 footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--text2); font-size: 14px; text-align: center; }
 footer a { color: var(--text2); text-decoration: none; margin: 0 12px; }
 footer a:hover { color: var(--text); }
+/* Answer box and download buttons (behaviour in /blog-cta.js) */
+.fn-qa { background: #0e1524; border: 1px solid #24365a; border-radius: 14px; padding: 22px 24px 20px; margin: 6px 0 30px; }
+.fn-qa .fn-k { color: #8ab4ff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.fn-qa .fn-a { color: #e8e8e8; font-size: 17px; line-height: 1.55; margin-bottom: 10px; }
+.fn-proof { display: flex; gap: 10px; margin: 16px 0 6px; }
+.fn-proof div { flex: 1; background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 10px 14px; }
+.fn-proof b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.fn-proof b small { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+.fn-proof .bad b { color: #f87171; }
+.fn-proof .good b { color: #22c55e; }
+.fn-proof span { display: block; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+.fn-qa .fn-cap, .fn-fine { color: #888; font-size: 13.5px; line-height: 1.5; margin-bottom: 0; }
+.fn-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+.fn-btns .fn-btn, #fn-bar .fn-btn { display: inline-block; background: #3b82f6; color: #fff; text-decoration: none; border: 1px solid #3b82f6; border-radius: 10px; padding: 12px 20px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.fn-btns .fn-btn.alt { background: transparent; border-color: #2f3b52; color: #e8e8e8; font-weight: 600; }
+.fn-btns .fn-btn:hover, #fn-bar .fn-btn:hover { opacity: .92; text-decoration: none; }
+.fn-btns .fn-btn.alt:hover { border-color: #4b5d80; opacity: 1; }
+.fn-next { background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; color: #cfcfcf; font-size: 15px; line-height: 1.55; }
+.fn-next strong { color: #e8e8e8; }
+.fn-next ol { font-size: 15px; margin: 8px 0 8px 20px; }
+.fn-next li { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .fn-qa { padding: 18px 16px 16px; }
+  .fn-qa .fn-a { font-size: 16px; }
+  .fn-btns .fn-btn { flex: 1 1 100%; text-align: center; }
+  .fn-proof b { font-size: 22px; }
+}
 </style>
 </head>
 <body>
@@ -74,6 +101,21 @@ footer a:hover { color: var(--text); }
   <div class="container">
     <div class="meta">June 19, 2026 · 7 min read</div>
     <h1>AT&amp;T Hotspot Throttled to 128 kbps? Why It Happens — and How to Actually Fix It</h1>
+    <aside class="fn-qa" aria-label="The short answer">
+      <p class="fn-k">The short answer</p>
+      <p class="fn-a">AT&amp;T slows the hotspot to 128 kbps once your plan&rsquo;s hotspot allowance is used up, while the phone&rsquo;s own data stays fast. Waiting, passes and upgrades only move the limit.</p>
+      <p class="fn-a">FastNet puts your Mac or Windows PC online through an app on the iPhone, so the laptop uses the phone&rsquo;s data instead of the hotspot allowance. Our own speed test was on T-Mobile, so use the free 2 hours to check it on your AT&amp;T plan before paying.</p>
+      <div class="fn-proof">
+        <div class="bad"><b>0.21<small>Mbps</small></b><span>Hotspot, after the allowance ran out</span></div>
+        <div class="good"><b>306<small>Mbps</small></b><span>Same phone, through FastNet</span></div>
+      </div>
+      <p class="fn-cap">Our Speedtest runs on one T-Mobile SIM, back to back. Your speeds depend on signal, plan and device.</p>
+      <div class="fn-btns">
+        <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="fn-btn alt" href="/windows" data-download="windows">Download for Windows</a>
+      </div>
+      <p class="fn-fine">Free for your first 2 hours of connected time, no card or email. Then $29 once for Mac and Windows together, with a 30-day refund. Needs an Apple Silicon Mac or a Windows 10/11 PC, plus the free <a href="https://apps.apple.com/app/id6777330755">ProxyDeck</a> app on your iPhone.</p>
+    </aside>
 
     <p class="lede">Your AT&amp;T phone still loads everything instantly, but the moment you tether a laptop it grinds to a halt. AT&amp;T is unusually harsh here: once you pass your plan's hotspot allowance, tethering drops to just <strong>128 kbps</strong> — slower than the other big carriers, and barely enough to load plain text. Here's exactly what's happening and how to get full speed back on your laptop.</p>
 
@@ -113,7 +155,11 @@ footer a:hover { color: var(--text); }
     <div class="cta">
       <h3>Get your real AT&amp;T speed back on your laptop</h3>
       <p>FastNet sends your laptop's traffic out as ordinary phone data — full speed, no hotspot cap, no plan upgrade. One-time $29, no subscription. Mac or Windows + iPhone.</p>
-      <a class="btn" href="/">See how it works →</a>
+      <div class="fn-btns">
+        <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="fn-btn alt" href="/windows" data-download="windows">Download for Windows</a>
+      </div>
+      <p class="fn-fine">Free for your first 2 hours of connected time, no card or email. <a href="/">See how FastNet works</a> &middot; <a href="/#demo">Watch the 84-second setup</a></p>
     </div>
 
     <h2>How the laptop links to the iPhone</h2>
@@ -146,5 +192,6 @@ footer a:hover { color: var(--text); }
 </footer>
 
 <script src="/ref.js"></script>
+<script src="/blog-cta.js"></script>
 </body>
 </html>
