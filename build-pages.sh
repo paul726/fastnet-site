@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf dist && mkdir dist
-git ls-files | grep -vE '^(api/|functions/|vercel\.json$|package(-lock)?\.json$|build-pages\.sh$|\.gitignore$)' |
+git ls-files | grep -vE '^(api/|functions/|tests/|tools/|vercel\.json$|package(-lock)?\.json$|build-pages\.sh$|\.gitignore$)' |
   while IFS= read -r f; do mkdir -p "dist/$(dirname "$f")"; cp -p "$f" "dist/$f"; done
 cp _redirects _headers dist/ 2>/dev/null || true
 echo "dist: $(find dist -type f | wc -l | tr -d ' ') files, $(du -sh dist | cut -f1)"

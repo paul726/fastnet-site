@@ -3,5 +3,7 @@ Allow: /
 # /buy redirects to Stripe checkout; a crawler following it opens a checkout
 # session nobody will pay, which muddies the unpaid-checkout numbers.
 Disallow: /buy
+# Endpoints, not pages.
+Disallow: /api/
 
 Sitemap: https://getfastnet.com/sitemap.xml
