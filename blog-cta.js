@@ -1,10 +1,10 @@
-// Blog download layer. Each post carries its own download buttons as plain
-// HTML (in the answer box under the title and in the closing box); this file
-// only adjusts them:
+// Download layer for the blog posts and the two "alternative" landing pages.
+// Each page carries its own download buttons as plain HTML, in a row marked
+// .fn-btns near the top and another at the end; this file only adjusts them:
 //   - leads with the visitor's platform, or sends an iPhone reader to the
 //     half they can install from the phone,
 //   - shows what to do next once the Mac installer starts downloading,
-//   - keeps a slim download bar on screen between the two boxes.
+//   - keeps a slim download bar on screen between the two rows.
 // Loaded after ref.js, which sets window.fnSource.
 (function () {
   try {
@@ -30,6 +30,14 @@
     function nextSteps(row) {
       var box = row.parentNode.querySelector('.fn-next');
       if (!box) {
+        if (!document.getElementById('fn-next-css')) {
+          var st = document.createElement('style');
+          st.id = 'fn-next-css';
+          st.textContent = '.fn-next{background:#0a0a0a;border:1px solid #2a2f3a;border-radius:10px;padding:14px 16px;margin:0 0 12px;' +
+            'color:#cfcfcf;font-size:15px;line-height:1.55;text-align:left}.fn-next strong{color:#e8e8e8}.fn-next a{color:#8ab4ff}' +
+            '.fn-next ol{font-size:15px;margin:8px 0 8px 20px;padding:0}.fn-next li{margin-bottom:4px}';
+          document.head.appendChild(st);
+        }
         box = document.createElement('div');
         box.className = 'fn-next';
         box.innerHTML = '<strong>FastNet.pkg is downloading.</strong> Open it to install FastNet Connect, then:' +
@@ -42,11 +50,13 @@
     }
 
     rows.forEach(function (row) {
+      var site = !!row.querySelector('.button'); // landing pages use the site's own button classes
+      var btn = site ? 'button' : 'fn-btn', alt = site ? 'secondary' : 'alt';
       var mac = row.querySelector('[data-download="mac"]');
       var win = row.querySelector('[data-download="windows"]');
       if (os === 'ios') {
-        row.innerHTML = '<a class="fn-btn" href="' + APP + '" data-download="ios-appstore">Get the free iPhone app</a>' +
-          '<a class="fn-btn alt" href="mailto:?subject=' + encodeURIComponent('FastNet for my computer') +
+        row.innerHTML = '<a class="' + btn + '" href="' + APP + '" data-download="ios-appstore">Get the free iPhone app</a>' +
+          '<a class="' + btn + ' ' + alt + '" href="mailto:?subject=' + encodeURIComponent('FastNet for my computer') +
           '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff) + '">Send this page to my computer</a>';
         row.lastChild.addEventListener('click', share);
         var fine = row.parentNode.querySelector('.fn-fine');
@@ -62,8 +72,8 @@
       var lead = row.getAttribute('data-lead') || os;
       var first = lead === 'windows' ? win : mac, second = lead === 'windows' ? mac : win;
       row.insertBefore(first, row.firstChild);
-      first.classList.remove('alt');
-      second.classList.add('alt');
+      first.classList.remove(alt);
+      second.classList.add(alt);
       first.textContent = (lead === 'windows' ? 'Download for Windows' : 'Download for Mac') + ' — free';
       second.textContent = lead === 'windows' ? 'Download for Mac' : 'Download for Windows';
       mac.addEventListener('click', function () { nextSteps(row); });
@@ -71,7 +81,7 @@
 
     // The bar. Shown once the answer box has scrolled away, hidden again while
     // the closing box is on screen, and gone for the visit once closed.
-    var top = document.querySelector('.fn-qa');
+    var top = document.querySelector('.fn-qa') || rows[0];
     if (!top || isAndroid || !('IntersectionObserver' in window)) return;
     try { if (sessionStorage.getItem('fn_bar_off')) return; } catch (e) {}
 
@@ -83,7 +93,9 @@
       '#fn-bar .in{max-width:720px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px}' +
       '#fn-bar p{flex:1;margin:0;color:#cfcfcf;font-size:14.5px;line-height:1.4}' +
       '#fn-bar p strong{color:#fff}#fn-bar p a{color:#8ab4ff}' +
-      '#fn-bar .fn-btn{flex:none;padding:9px 16px;font-size:14.5px}' +
+      '#fn-bar .fn-btn{flex:none;display:inline-block;background:#3b82f6;color:#fff;text-decoration:none;border:1px solid #3b82f6;' +
+      'border-radius:10px;padding:9px 16px;font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap}' +
+      '#fn-bar .fn-btn:hover{opacity:.92}' +
       '#fn-bar button{flex:none;background:none;border:0;color:#888;font-size:22px;line-height:1;cursor:pointer;padding:4px 2px}' +
       '#fn-bar button:hover{color:#e8e8e8}' +
       'body.fn-bar-on footer{padding-bottom:96px}' +
@@ -129,7 +141,7 @@
       update();
     });
     io.observe(top);
-    var end = document.querySelector('.cta, .cta-box');
+    var end = document.querySelector('.cta, .cta-box, .closing');
     if (end) io.observe(end);
   } catch (e) {}
 })();

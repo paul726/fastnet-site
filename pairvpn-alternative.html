@@ -41,7 +41,6 @@
   ]
 }
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root { --bg: #0a0a0a; --surface: #141414; --border: #303030; --text: #ededed; --muted: #b0b5bf; --accent: #8ab4ff; --button: #315fce; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -146,11 +145,11 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
       <p class="eyebrow">PairVPN status &middot; checked November 24, 2026</p>
       <h1>PairVPN is gone from the App Store.<br><span>Here's the Mac + iPhone alternative.</span></h1>
       <p class="lede"><strong>Can't install PairVPN on your iPhone anymore?</strong> The iOS listing was pulled in October 2026 and the developer has been silent since 2023. FastNet Connect + ProxyDeck does the one job most Mac users ran PairVPN for: getting the Mac online through the iPhone's cellular connection, over USB or nearby peer-to-peer Wi-Fi, with no Personal Hotspot involved. On a Windows PC? <a href="/blog/pairvpn-windows-alternative">The Windows version works the way PairVPN did</a>.</p>
-      <div class="actions">
-        <a class="button" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a>
-        <a class="button secondary" href="/#mac-setup">Set up FastNet on Mac</a>
+      <div class="actions fn-btns">
+        <a class="button" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="button secondary" href="/windows" data-download="windows">Download for Windows</a>
       </div>
-      <p class="fine">Both apps required. Free for your first 2 hours connected, then <strong>$29 one-time</strong>, no subscription; the license covers Mac and Windows. This page covers the Mac: iOS 16+ and an Apple Silicon Mac with macOS 13+.</p>
+      <p class="fine">Both apps required: FastNet Connect on the computer, and <a href="https://apps.apple.com/app/id6777330755">ProxyDeck on the iPhone</a>, which is free. Free for your first 2 hours connected, no card or email, then <strong>$29 one-time</strong>, no subscription; the license covers Mac and Windows. This page covers the Mac: iOS 16+ and an Apple Silicon Mac with macOS 13+.</p>
       <p class="notice"><strong>Keep ProxyDeck open on your iPhone.</strong> Mac Bridge is foreground-only and stops when you leave the app. That is the same constraint PairVPN's own docs put on an iPhone running as the server (&ldquo;avoid turning off phone screen&rdquo;). If you need background operation on the phone, neither tool is the right fit.</p>
       <div class="route" aria-label="Connection path: Mac apps through FastNet Connect, to ProxyDeck on iPhone over USB or nearby Wi-Fi, then to the cellular internet">
         <div><strong>Your Mac</strong><small>FastNet Connect</small></div>
@@ -272,7 +271,7 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
     <section class="closing" aria-labelledby="get-started-title">
       <h2 id="get-started-title">Your iPhone. Your Mac. Still online.</h2>
       <p>PairVPN is gone from the App Store. The job it did for Mac users isn't.</p>
-      <div class="actions"><a class="button" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a><a class="button secondary" href="/#mac-setup">Mac setup &amp; free trial</a></div>
+      <div class="actions fn-btns"><a class="button" href="/download" data-download="mac">Download for Mac &mdash; free</a><a class="button secondary" href="/windows" data-download="windows">Download for Windows</a><a class="button secondary" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a></div>
       <p class="fine">Keep ProxyDeck in the foreground during Mac Bridge use.</p>
     </section>
   </div>
@@ -284,5 +283,6 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
   </div>
 </footer>
 <script src="/ref.js"></script>
+<script src="/blog-cta.js"></script>
 </body>
 </html>

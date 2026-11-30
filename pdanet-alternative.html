@@ -42,7 +42,6 @@
   ]
 }
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root { --bg: #0a0a0a; --surface: #141414; --border: #303030; --text: #ededed; --muted: #b0b5bf; --accent: #8ab4ff; --button: #315fce; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,11 +146,11 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
       <p class="eyebrow">PdaNet+ status &middot; checked November 10, 2026</p>
       <h1>PdaNet for iPhone needs a jailbreak.<br><span>Here's what works on a stock iPhone.</span></h1>
       <p class="lede"><strong>Looking for PdaNet on an iPhone?</strong> PdaNet+ today is an Android app, and the iPhone edition it once had only ran on jailbroken phones. FastNet Connect + ProxyDeck does the same job for a stock iPhone and a Mac or a Windows PC: the computer goes online through the iPhone's cellular connection. A Mac links up over USB or nearby peer-to-peer Wi-Fi, with Personal Hotspot off. A Windows PC links up over the iPhone's Wi-Fi network.</p>
-      <div class="actions">
-        <a class="button" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a>
-        <a class="button secondary" href="/#mac-setup">Set up on Mac or Windows</a>
+      <div class="actions fn-btns">
+        <a class="button" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="button secondary" href="/windows" data-download="windows">Download for Windows</a>
       </div>
-      <p class="fine">Both apps required. Computer app: free for your first 2 hours connected, then <strong>$29 one-time</strong>, no subscription, 30-day refund, one license for Mac and Windows. iOS 16+, with an Apple Silicon Mac on macOS 13+ or a PC on Windows 10 or 11. No jailbreak.</p>
+      <p class="fine">Both apps required: FastNet Connect on the computer, and <a href="https://apps.apple.com/app/id6777330755">ProxyDeck on the iPhone</a>, which is free. Computer app: free for your first 2 hours connected, no card or email, then <strong>$29 one-time</strong>, no subscription, 30-day refund, one license for Mac and Windows. iOS 16+, with an Apple Silicon Mac on macOS 13+ or a PC on Windows 10 or 11. No jailbreak.</p>
       <p class="notice"><strong>Keep ProxyDeck open on your iPhone.</strong> Mac Bridge is foreground-only and stops when you leave the app. If you need the phone free for other apps while the computer is connected, this setup is not the right fit.</p>
       <div class="route" aria-label="Connection path: apps on your computer through FastNet Connect, to ProxyDeck on iPhone over USB or nearby Wi-Fi, then to the cellular internet">
         <div><strong>Your Mac or PC</strong><small>FastNet Connect</small></div>
@@ -276,7 +275,7 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
     <section class="closing" aria-labelledby="get-started-title">
       <h2 id="get-started-title">An iPhone, your computer, and no jailbreak.</h2>
       <p>PdaNet+ covers Android. This covers the iPhone in your pocket and the Mac or PC on your desk.</p>
-      <div class="actions"><a class="button" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a><a class="button secondary" href="/#mac-setup">Setup &amp; free trial</a></div>
+      <div class="actions fn-btns"><a class="button" href="/download" data-download="mac">Download for Mac &mdash; free</a><a class="button secondary" href="/windows" data-download="windows">Download for Windows</a><a class="button secondary" href="https://apps.apple.com/app/id6777330755">Get ProxyDeck for iPhone &middot; Free</a></div>
       <p class="fine">Keep ProxyDeck in the foreground during Mac Bridge use.</p>
     </section>
   </div>
@@ -288,5 +287,6 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
   </div>
 </footer>
 <script src="/ref.js"></script>
+<script src="/blog-cta.js"></script>
 </body>
 </html>
