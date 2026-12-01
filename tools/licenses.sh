@@ -16,7 +16,7 @@
 # effect at each computer's next daily check. Refunds need nothing here: the
 # check reads them from Stripe.
 set -euo pipefail
-NAMESPACE="${FASTNET_LICENSES_NAMESPACE:-SET_AT_SETUP}"
+NAMESPACE="${FASTNET_LICENSES_NAMESPACE:-178f85602d244413a1b24118ce040cd9}"
 if [ "$NAMESPACE" = "SET_AT_SETUP" ]; then
   echo "The fastnet-licenses namespace id is not filled in yet (see the top of this script)." >&2
   exit 1
