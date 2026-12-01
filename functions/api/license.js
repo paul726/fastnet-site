@@ -42,7 +42,7 @@ export async function mintLicense(signingKeyPem, email, order, iat) {
   return b64url(payload) + '.' + b64url(sig);
 }
 
-async function stripeGet(env, path) {
+export async function stripeGet(env, path) {
   const res = await fetch('https://api.stripe.com/v1/' + path, {
     headers: {
       Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY,
