@@ -65,4 +65,28 @@
       a.href = '/buy?client_reference_id=' + encodeURIComponent(ref);
     }
   }
+
+  // Visit counting (functions/_lib/stats.js): one note per page view and one
+  // per click on a download or buy button. No cookie; nothing here names the
+  // visitor. The privacy policy describes what is kept.
+  try {
+    if (navigator.webdriver) return;
+    var page = location.pathname.replace(/\.html$/, '') || '/';
+    var touchMac = /Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1 ? 1 : 0;
+    var note = function (kind, target) {
+      var body = JSON.stringify({ k: kind, p: page, t: target || '', s: source, l: landing, m: touchMac });
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }))) return;
+      } catch (e) {}
+      try { fetch('/api/e', { method: 'POST', body: body, keepalive: true, headers: { 'content-type': 'application/json' } }); } catch (e) {}
+    };
+    note('view');
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var what = a.getAttribute('data-download');
+      if (!what && a.origin === location.origin && a.pathname === '/buy') what = 'buy';
+      if (what) note('click', what);
+    }, true);
+  } catch (e) {}
 })();
