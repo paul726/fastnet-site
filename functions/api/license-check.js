@@ -113,9 +113,11 @@ async function recordMachine(env, lic, machine, platform, version, now) {
   const day = now.toISOString().slice(0, 10);
   let seen = null;
   try { seen = JSON.parse((await env.LICENSES.get(key)) || 'null'); } catch { seen = null; }
+  // The list can lag behind a write by up to a minute, so this computer is
+  // counted whether or not the list shows it yet.
   const listed = await env.LICENSES.list({ prefix });
-  const known = listed.keys.length;
-  if (!seen && known >= MACHINES_RECORDED_PER_ORDER) return known;   // counted, not recorded
+  const others = listed.keys.filter((k) => k.name !== key).length;
+  if (!seen && others >= MACHINES_RECORDED_PER_ORDER) return others;   // counted, not recorded
   const record = {
     first: (seen && seen.first) || day,
     last: day,
@@ -127,7 +129,7 @@ async function recordMachine(env, lic, machine, platform, version, now) {
     expirationTtl: MACHINE_KEEP_DAYS * 86400,
     metadata: record,
   });
-  return seen ? known : known + 1;
+  return others + 1;
 }
 
 export async function onRequestPost({ request, env }) {

@@ -67,6 +67,14 @@ assert.equal(JSON.parse(env.LICENSES.map.get('m:cs_test_good:' + machineA).value
 out = await ask(req(good, machineB, { platform: 'windows', version: '0.1.6' }));
 assert.deepEqual(out, { http: 200, status: 'ok', machines: 2 });
 
+// The store's list lags behind writes (seen live: the second check of a
+// computer came back as 0 computers). A computer that is checking in counts
+// whether or not the list shows it yet.
+{
+  const laggy = { ...env, LICENSES: Object.assign(Object.create(env.LICENSES), { list: async () => ({ keys: [] }) }) };
+  assert.equal((await ask(req(good), laggy)).machines, 1, 'never fewer than the one that is asking');
+}
+
 // Stripe is asked once per order per day, not once per check.
 assert.equal(stripe.calls, 2, 'one session lookup and one charge lookup for three checks');
 
