@@ -56,7 +56,7 @@
       var win = row.querySelector('[data-download="windows"]');
       if (os === 'ios') {
         row.innerHTML = '<a class="' + btn + '" href="' + APP + '" data-download="ios-appstore">Get the free iPhone app</a>' +
-          '<a class="' + btn + ' ' + alt + '" href="mailto:?subject=' + encodeURIComponent('FastNet for my computer') +
+          '<a class="' + btn + ' ' + alt + '" data-download="handoff" href="mailto:?subject=' + encodeURIComponent('FastNet for my computer') +
           '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff) + '">Send this page to my computer</a>';
         row.lastChild.addEventListener('click', share);
         var fine = row.parentNode.querySelector('.fn-fine');

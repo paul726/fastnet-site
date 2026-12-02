@@ -86,6 +86,8 @@
       if (!a) return;
       var what = a.getAttribute('data-download');
       if (!what && a.origin === location.origin && a.pathname === '/buy') what = 'buy';
+      // ProxyDeck's App Store page, wherever a page links to it.
+      if (!what && a.hostname === 'apps.apple.com' && a.pathname.indexOf('id6777330755') !== -1) what = 'ios-appstore';
       if (what) note('click', what);
     }, true);
   } catch (e) {}

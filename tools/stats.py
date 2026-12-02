@@ -18,6 +18,11 @@ start = (now + off) // 86400 * 86400 - off - (days - 1) * 86400  # local midnigh
 DAY = f"date(ts + {off}, 'unixepoch')"
 SINCE = f"ts >= {start}"
 WIN_FILE = "(target LIKE '%.exe' OR target LIKE '%.zip')"
+# The same visitor opened a page that day. An installer or the payment link
+# fetched with no page view at all is a crawler, a link scanner, an update
+# from inside the app, or a browser that blocks the page's counter; it is
+# counted apart so that it does not pass for a visitor who chose to download.
+SAW_PAGE = f"(visitor || {DAY}) IN (SELECT visitor || {DAY} FROM events WHERE {SINCE} AND kind = 'view')"
 
 
 def people(cond):
@@ -29,12 +34,13 @@ QUERIES = {
         SELECT {DAY} AS day,
           {people("kind = 'view'")} AS visitors,
           SUM(kind = 'view') AS views,
-          {people("kind = 'download' AND target LIKE '%.pkg'")} AS mac,
-          {people(f"kind = 'download' AND {WIN_FILE}")} AS win,
+          {people(f"kind = 'download' AND target LIKE '%.pkg' AND {SAW_PAGE}")} AS mac,
+          {people(f"kind = 'download' AND {WIN_FILE} AND {SAW_PAGE}")} AS win,
           {people("kind = 'click' AND target = 'windows-store'")} AS store,
           {people("kind = 'click' AND target = 'ios-appstore'")} AS iphone,
-          {people("kind = 'checkout' AND target = 'site'")} AS pay_site,
-          {people("kind = 'checkout' AND target <> 'site'")} AS pay_app
+          {people(f"kind = 'checkout' AND target = 'site' AND {SAW_PAGE}")} AS pay_site,
+          {people("kind = 'checkout' AND target <> 'site'")} AS pay_app,
+          {people(f"(kind = 'download' OR (kind = 'checkout' AND target = 'site')) AND NOT {SAW_PAGE}")} AS direct
         FROM events WHERE {SINCE} GROUP BY day ORDER BY day""",
     "total": f"""
         SELECT COUNT(DISTINCT CASE WHEN kind = 'view' THEN visitor || {DAY} END) AS visitors,
@@ -52,16 +58,20 @@ QUERIES = {
         SELECT path AS name, COUNT(DISTINCT visitor || {DAY}) AS people, COUNT(*) AS views
         FROM events WHERE {SINCE} AND kind = 'view' GROUP BY path ORDER BY people DESC LIMIT 20""",
     "download": f"""
-        SELECT target AS name, COUNT(DISTINCT visitor || {DAY}) AS people, COUNT(*) AS times,
-          GROUP_CONCAT(DISTINCT country) AS countries
-        FROM events WHERE {SINCE} AND kind = 'download' GROUP BY target ORDER BY people DESC""",
+        SELECT target AS name,
+          COUNT(DISTINCT CASE WHEN {SAW_PAGE} THEN visitor || {DAY} END) AS people,
+          COUNT(DISTINCT CASE WHEN NOT {SAW_PAGE} THEN visitor || {DAY} END) AS direct,
+          COUNT(*) AS times, GROUP_CONCAT(DISTINCT country) AS countries
+        FROM events WHERE {SINCE} AND kind = 'download' GROUP BY target ORDER BY people DESC, direct DESC""",
     "click": f"""
         SELECT target AS name, COUNT(DISTINCT visitor || {DAY}) AS people, COUNT(*) AS times
         FROM events WHERE {SINCE} AND kind = 'click' GROUP BY target ORDER BY people DESC""",
     "checkout": f"""
-        SELECT target || '  ' || source AS name, COUNT(DISTINCT visitor || {DAY}) AS people, COUNT(*) AS times,
-          GROUP_CONCAT(DISTINCT country) AS countries
-        FROM events WHERE {SINCE} AND kind = 'checkout' GROUP BY name ORDER BY people DESC LIMIT 20""",
+        SELECT target || '  ' || source AS name,
+          COUNT(DISTINCT CASE WHEN target <> 'site' OR {SAW_PAGE} THEN visitor || {DAY} END) AS people,
+          COUNT(DISTINCT CASE WHEN target = 'site' AND NOT {SAW_PAGE} THEN visitor || {DAY} END) AS direct,
+          COUNT(*) AS times, GROUP_CONCAT(DISTINCT country) AS countries
+        FROM events WHERE {SINCE} AND kind = 'checkout' GROUP BY name ORDER BY people DESC, direct DESC LIMIT 20""",
 }
 
 
@@ -111,13 +121,17 @@ table("By day (people)", results["daily"], [
     ("day", "day"), ("visitors", "visitors"), ("views", "views"),
     ("mac", "Mac download"), ("win", "Windows download"), ("store", "MS Store click"),
     ("iphone", "App Store click"), ("pay_site", "payment page (site)"), ("pay_app", "payment page (from app)"),
+    ("direct", "no page seen"),
 ])
 NAME_PEOPLE = [("name", ""), ("people", "people")]
 table("Countries", results["country"], NAME_PEOPLE)
 table("Devices", results["device"], NAME_PEOPLE)
 table("Where they came from", results["source"], NAME_PEOPLE)
 table("Pages", results["page"], [("name", ""), ("people", "people"), ("views", "views")])
-table("Installer files fetched", results["download"], [("name", ""), ("people", "people"), ("times", "times"), ("countries", "countries")])
+FETCHES = [("name", ""), ("people", "people"), ("direct", "no page seen"), ("times", "times"), ("countries", "countries")]
+table("Installer files fetched", results["download"], FETCHES)
 table("Buttons clicked", results["click"], [("name", ""), ("people", "people"), ("times", "times")])
-table("Reached the payment page", results["checkout"], [("name", ""), ("people", "people"), ("times", "times"), ("countries", "countries")])
-print("\nPayments themselves are in Stripe; each sale carries the same source label.")
+table("Reached the payment page", results["checkout"], FETCHES)
+print("\n\"people\" opened a page first. \"no page seen\" fetched the file or the payment link with no page view that")
+print("day: crawlers, link scanners, updates from inside the app, or a browser that blocks the page's counter.")
+print("Payments themselves are in Stripe; each sale carries the same source label.")

@@ -564,6 +564,7 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
       var handoff = location.origin + '/?utm_source=' + src;
       if (buy) {
         buy.textContent = 'Send this page to my computer';
+        buy.setAttribute('data-download', 'handoff');
         buy.setAttribute('href', 'mailto:?subject=' + encodeURIComponent('FastNet for my computer') + '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff));
         buy.addEventListener('click', function (ev) {
           if (navigator.share) {
