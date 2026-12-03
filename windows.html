@@ -141,9 +141,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
         <a class="button" href="/downloads/FastNetConnect-Setup-x64.exe" data-download="windows-x64">Download for Windows (x64)</a>
         <a class="button secondary" href="https://apps.microsoft.com/detail/XPDKPF7NWDVHTH" data-download="windows-store" rel="noopener">Get it from Microsoft Store</a>
       </div>
-      <p class="fine">Windows 10 or 11. Free for the first 2 hours of connected time, then $29 once. On an ARM PC (Snapdragon), use the <a href="/downloads/FastNetConnect-Setup-arm64.exe" data-download="windows-arm64">ARM64 installer</a>. The Microsoft Store version is the same app: no browser download warning, and it picks the right build for your PC.</p>
-      <p class="fine">Installer blocked or won't start? Use the <a href="/downloads/FastNetConnect-x64-portable.zip" data-download="windows-x64-portable">no-install version</a> (<a href="/downloads/FastNetConnect-arm64-portable.zip" data-download="windows-arm64-portable">ARM64</a>): unzip it and run FastNetConnect.exe, with no setup to unpack.</p>
-      <p class="notice"><strong>Signed and trusted.</strong> FastNet is signed with a certificate that chains to Microsoft's trusted root, so Windows shows the verified publisher (ZHENG JIANG) and no longer blocks it. A brand-new release can still get a one-time "not commonly downloaded" note from SmartScreen until enough people have installed it; <a href="#install">the steps below</a> cover that, and installing from the Microsoft Store avoids it.</p>
+      <p class="fine" id="win-fine">Windows 10 or 11. Free for the first 2 hours of connected time, then $29 once. On an ARM PC (Snapdragon), use the <a href="/downloads/FastNetConnect-Setup-arm64.exe" data-download="windows-arm64">ARM64 installer</a>. The Microsoft Store version is the same app: no browser download warning, and it picks the right build for your PC.</p>
+      <p class="fine pc-only">Installer blocked or won't start? Use the <a href="/downloads/FastNetConnect-x64-portable.zip" data-download="windows-x64-portable">no-install version</a> (<a href="/downloads/FastNetConnect-arm64-portable.zip" data-download="windows-arm64-portable">ARM64</a>): unzip it and run FastNetConnect.exe, with no setup to unpack.</p>
+      <p class="notice pc-only"><strong>Signed and trusted.</strong> FastNet is signed with a certificate that chains to Microsoft's trusted root, so Windows shows the verified publisher (ZHENG JIANG) and no longer blocks it. A brand-new release can still get a one-time "not commonly downloaded" note from SmartScreen until enough people have installed it; <a href="#install">the steps below</a> cover that, and installing from the Microsoft Store avoids it.</p>
     </div>
   </header>
 
@@ -271,5 +271,41 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
     <p>&copy; 2026 FastNet. Windows is a trademark of Microsoft. Wintun is distributed by the WireGuard project under its own license.</p>
   </div>
 </footer>
+<script>
+// A phone cannot install the Windows app. An iPhone reader gets the half that
+// installs from the phone and a way to send this page to the PC; an Android
+// reader is told plainly that the phone side needs an iPhone.
+// ?os=ios or ?os=android previews either.
+(function () {
+  try {
+    var force = new URLSearchParams(location.search).get('os');
+    var ua = navigator.userAgent, pf = navigator.platform || '';
+    var isIOS = force === 'ios' || (!force && (/iPhone|iPad|iPod/.test(pf) || /iPhone|iPad/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)));
+    var isAndroid = force === 'android' || (!force && /Android/.test(ua));
+    if (!isIOS && !isAndroid) return;
+    var APP = 'https://apps.apple.com/app/id6777330755';
+    var handoff = location.origin + '/windows?utm_source=' + encodeURIComponent((window.fnSource || 'direct') + '-handoff');
+    var mail = 'mailto:?subject=' + encodeURIComponent('FastNet for my Windows PC') +
+      '&body=' + encodeURIComponent('Open this on the Windows PC: ' + handoff);
+    function share(ev) {
+      if (!navigator.share) return; // the mailto: href does the job
+      ev.preventDefault();
+      navigator.share({ title: document.title, text: 'Open this on the Windows PC', url: handoff }).catch(function () {});
+    }
+    document.querySelectorAll('.actions').forEach(function (row) {
+      row.innerHTML = (isIOS ? '<a class="button" href="' + APP + '" data-download="ios-appstore">Get the free iPhone app</a>' : '') +
+        '<a class="button' + (isIOS ? ' secondary' : '') + '" data-download="handoff" href="' + mail + '">Send this page to my PC</a>';
+      row.lastChild.addEventListener('click', share);
+    });
+    var fine = document.getElementById('win-fine');
+    if (fine) {
+      fine.innerHTML = isIOS
+        ? "You're on the iPhone, so start here: install the free app, ProxyDeck. The other half, <strong>FastNet Connect</strong>, installs on the Windows PC; open <strong>getfastnet.com/windows</strong> there. Free for your first 2 hours connected, then $29 once."
+        : "The phone side of FastNet runs on an iPhone; there is no Android version. If you have an iPhone and a Windows PC, send this page to the PC and carry on there.";
+    }
+    document.querySelectorAll('.pc-only').forEach(function (el) { el.style.display = 'none'; });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

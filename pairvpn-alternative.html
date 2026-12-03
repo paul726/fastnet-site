@@ -57,9 +57,9 @@ nav .container, .nav-links { display: flex; align-items: center; justify-content
 nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
 .logo { color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: -.5px; }
 .logo span { color: var(--accent); }
-.hero { padding: 66px 0 44px; background: radial-gradient(ellipse at 80% 10%, #15203b 0, transparent 58%); }
+.hero { padding: 44px 0 40px; background: radial-gradient(ellipse at 80% 10%, #15203b 0, transparent 58%); }
 .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 650; margin-bottom: 18px; }
-h1 { max-width: 820px; font-size: clamp(36px, 6vw, 64px); line-height: 1.08; letter-spacing: -.045em; margin-bottom: 24px; }
+h1 { max-width: 960px; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.08; letter-spacing: -.045em; margin-bottom: 20px; }
 h1 span { color: var(--accent); }
 .lede { max-width: 700px; font-size: 19px; color: var(--muted); }
 .lede strong { color: var(--text); }
@@ -143,13 +143,13 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
   <header class="hero">
     <div class="container">
       <p class="eyebrow">PairVPN status &middot; checked November 24, 2026</p>
-      <h1>PairVPN is gone from the App Store.<br><span>Here's the Mac + iPhone alternative.</span></h1>
-      <p class="lede"><strong>Can't install PairVPN on your iPhone anymore?</strong> The iOS listing was pulled in October 2026 and the developer has been silent since 2023. FastNet Connect + ProxyDeck does the one job most Mac users ran PairVPN for: getting the Mac online through the iPhone's cellular connection, over USB or nearby peer-to-peer Wi-Fi, with no Personal Hotspot involved. On a Windows PC? <a href="/blog/pairvpn-windows-alternative">The Windows version works the way PairVPN did</a>.</p>
+      <h1>PairVPN is gone from the App Store.<br><span id="alt-for">Here's the Mac + iPhone alternative.</span></h1>
+      <p class="lede" id="alt-lede"><strong>Can't install PairVPN on your iPhone anymore?</strong> The iOS listing was pulled in October 2026 and the developer has been silent since 2023. FastNet Connect + ProxyDeck does the one job most Mac users ran PairVPN for: getting the Mac online through the iPhone's cellular connection, over USB or nearby peer-to-peer Wi-Fi, with no Personal Hotspot involved. On a Windows PC? <a href="/blog/pairvpn-windows-alternative">The Windows version works the way PairVPN did</a>.</p>
       <div class="actions fn-btns">
         <a class="button" href="/download" data-download="mac">Download for Mac &mdash; free</a>
         <a class="button secondary" href="/windows" data-download="windows">Download for Windows</a>
       </div>
-      <p class="fine">Both apps required: FastNet Connect on the computer, and <a href="https://apps.apple.com/app/id6777330755">ProxyDeck on the iPhone</a>, which is free. Free for your first 2 hours connected, no card or email, then <strong>$29 one-time</strong>, no subscription; the license covers Mac and Windows. This page covers the Mac: iOS 16+ and a Mac with macOS 13+.</p>
+      <p class="fine">Both apps required: FastNet Connect on the computer, and <a href="https://apps.apple.com/app/id6777330755">ProxyDeck on the iPhone</a>, which is free. Free for your first 2 hours connected, no card or email, then <strong>$29 one-time</strong>, no subscription; the license covers Mac and Windows. <span id="alt-needs">This page covers the Mac: iOS 16+ and a Mac with macOS 13+.</span></p>
       <p class="notice"><strong>Keep ProxyDeck open on your iPhone.</strong> Mac Bridge is foreground-only and stops when you leave the app. That is the same constraint PairVPN's own docs put on an iPhone running as the server (&ldquo;avoid turning off phone screen&rdquo;). If you need background operation on the phone, neither tool is the right fit.</p>
       <div class="route" aria-label="Connection path: Mac apps through FastNet Connect, to ProxyDeck on iPhone over USB or nearby Wi-Fi, then to the cellular internet">
         <div><strong>Your Mac</strong><small>FastNet Connect</small></div>
@@ -284,5 +284,32 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
 </footer>
 <script src="/ref.js"></script>
 <script src="/blog-cta.js"></script>
+<script>
+// The headline names the visitor's own computer: someone on Windows should not
+// read "Mac + iPhone" and leave. ?os=windows previews it.
+(function () {
+  try {
+    var force = new URLSearchParams(location.search).get('os');
+    var ua = navigator.userAgent, pf = navigator.platform || '';
+    var isIOS = force === 'ios' || (!force && (/iPhone|iPad|iPod/.test(pf) || /iPhone|iPad/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)));
+    var isWin = force === 'windows' || (!force && !isIOS && (/Win/.test(pf) || /Windows/.test(ua)));
+    if (!isWin) return;
+    var el = document.getElementById('alt-for');
+    if (el) el.textContent = "Here's the Windows + iPhone alternative.";
+    // The Mac paragraph says "no Personal Hotspot involved", which is not how
+    // the Windows version connects, so a Windows visitor gets their own.
+    var lede = document.getElementById('alt-lede');
+    if (lede) {
+      lede.innerHTML = "<strong>Can't install PairVPN on your iPhone anymore?</strong> The iOS listing was pulled in October 2026 " +
+        'and the developer has been silent since 2023. FastNet Connect + ProxyDeck does that job for a Windows PC: the PC joins ' +
+        "the iPhone's Wi-Fi network, you scan one code, and everything on the PC goes out through the iPhone's cellular connection. " +
+        '<a href="/blog/pairvpn-windows-alternative">How it compares with PairVPN on Windows</a>. On a Mac it connects over USB or ' +
+        'nearby peer-to-peer Wi-Fi instead.';
+    }
+    var needs = document.getElementById('alt-needs');
+    if (needs) needs.innerHTML = 'Needs iOS 16+ and Windows 10 or 11; the rest of this page is written for the Mac, and <a href="/windows">the Windows page</a> has the PC setup.';
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

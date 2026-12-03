@@ -75,7 +75,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .nav-links a.nav-cta:hover { background: var(--button-hover); }
 
 /* Type */
-h1 { font-size: clamp(36px, 4.8vw, 56px); line-height: 1.04; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.8vw, 50px); line-height: 1.04; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
 h1 span { color: var(--accent); white-space: nowrap; }
 h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.035em; font-weight: 750; text-wrap: balance; }
 h3 { font-size: 18px; line-height: 1.35; font-weight: 650; }
@@ -573,8 +573,26 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
           }
         });
       }
+      // Someone who typed the address, or tapped the website link inside
+      // ProxyDeck (it carries no referrer; from the next app version it says
+      // utm_source=proxydeck-app), most likely has the iPhone app already.
+      // App Store Connect, November 2026: more than twice as many people
+      // found ProxyDeck by searching the App Store as came from this site, and
+      // "direct, iPhone, home page" visitors almost never tapped the App Store
+      // button. For them the computer half comes first.
+      var who = window.fnSource || 'direct';
+      var hasApp = who === 'direct' || /^proxydeck/.test(who);
+      if (hasApp && dl && buy && buy.parentNode === dl.parentNode) {
+        dl.parentNode.insertBefore(buy, dl);
+        buy.classList.remove('secondary');
+        dl.classList.add('secondary');
+      }
       var other = document.getElementById('hero-dl-other');
-      if (other) { other.innerHTML = "You're on the iPhone, so start here: install the free app above. The second half, <strong>FastNet Connect</strong>, goes on your Mac or Windows PC; open <strong>getfastnet.com</strong> there when you're back at it. Free for your first 2 hours, nothing to buy until it works for you."; }
+      if (other) {
+        other.innerHTML = hasApp
+          ? "Already have ProxyDeck on this iPhone? The other half, <strong>FastNet Connect</strong>, goes on your Mac or Windows PC: send this page there, or open <strong>getfastnet.com</strong> on it. New here? Get the free iPhone app first. Free for your first 2 hours, nothing to buy until it works for you."
+          : "You're on the iPhone, so start here: install the free app above. The second half, <strong>FastNet Connect</strong>, goes on your Mac or Windows PC; open <strong>getfastnet.com</strong> there when you're back at it. Free for your first 2 hours, nothing to buy until it works for you.";
+      }
       return;
     }
     var isWin = force === 'windows' || (force !== 'mac' && (/Win/.test(navigator.platform) || (/Windows/.test(navigator.userAgent) && !/Mac/.test(navigator.platform))));
