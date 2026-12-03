@@ -119,6 +119,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .sums th, .sums td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
 .sums th { color: var(--muted); font-weight: 600; width: 150px; }
 .table-wrap { overflow-x: auto; }
+/* A customer's own words, quoted with permission. */
+.quote { margin: 28px 0 0; max-width: 780px; padding: 22px 24px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; background: var(--surface); }
+.quote blockquote { margin: 0; color: var(--text); font-size: 17px; line-height: 1.6; }
+.quote figcaption { margin-top: 12px; padding: 0; color: var(--muted); font-size: 14px; }
+.quote figcaption strong { color: var(--text); margin-right: 4px; }
 </style>
 </head>
 <body>
@@ -146,6 +151,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
       <p class="notice pc-only"><strong>Signed and trusted.</strong> FastNet is signed with a certificate that chains to Microsoft's trusted root, so Windows shows the verified publisher (ZHENG JIANG) and no longer blocks it. A brand-new release can still get a one-time "not commonly downloaded" note from SmartScreen until enough people have installed it; <a href="#install">the steps below</a> cover that, and installing from the Microsoft Store avoids it.</p>
     </div>
   </header>
+
+  <section class="content" aria-label="What a customer says">
+    <div class="container">
+      <figure class="quote">
+        <blockquote><p>&ldquo;FastNet is a superior replacement for PairVPN&rsquo;s tethering feature. Installation, activation, and operation are easy and straightforward. FastNet is rock solid with no disconnects while using it for hours at a time. My Windows 11 laptop experienced full cellular bandwidth with no connection lags through my iPhone. Highly recommended!&rdquo;</p></blockquote>
+        <figcaption><strong>Paul C.</strong> Windows 11 laptop with an iPhone 17 on T-Mobile. A customer, quoted with permission.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="content" id="need" aria-labelledby="need-title">
     <div class="container">
