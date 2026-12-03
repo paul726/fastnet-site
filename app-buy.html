@@ -11,14 +11,15 @@ a { color: #8ab4ff; }
 </style>
 </head>
 <body>
-<p>Continuing to checkout&hellip; <a id="go" href="/buy?utm_medium=app">Continue</a></p>
+<p>Continuing to checkout&hellip; <a id="go" href="/buy/go?utm_medium=app">Continue</a></p>
 <script>
 // Buy buttons inside the Mac app open /buy?client_reference_id=app_<prompt>,
-// and vercel.json sends that here before Stripe. The app has no idea which
+// and /buy sends that here before Stripe. The app has no idea which
 // partner link the buyer first arrived through; this browser does (ref.js
 // stored it under fn_aff for 30 days). Put the partner in front so the sale is
-// still credited, keep the in-app prompt after it, and go on to /buy.
-// utm_medium=app marks the request as already handled, so /buy goes to Stripe.
+// still credited, keep the in-app prompt after it, and go on to /buy/go, which
+// always continues to Stripe. It must not be /buy again: that address decides
+// by what is in the query, and some browsers remove parts of it (functions/buy.js).
 (function () {
   var clean = function (v, max) { return String(v || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, max); };
   var src = clean(new URLSearchParams(location.search).get('client_reference_id'), 60);
@@ -28,7 +29,7 @@ a { color: #8ab4ff; }
     if (saved && saved.c && Date.now() - saved.t < 30 * 864e5) partner = clean(saved.c, 40);
   } catch (e) {}
   var ref = partner ? 'aff_' + partner + (src ? '-' + src : '') : src;
-  var url = '/buy?utm_medium=app' + (ref ? '&client_reference_id=' + encodeURIComponent(ref) : '');
+  var url = '/buy/go?utm_medium=app' + (ref ? '&client_reference_id=' + encodeURIComponent(ref) : '');
   document.getElementById('go').href = url;
   location.replace(url);
 })();
