@@ -5,7 +5,7 @@
 Key facts:
 - The problem it solves: most phone plans give the phone unlimited or large high-speed data but cap hotspot data at a small monthly allowance, then throttle tethered traffic once it is used up — often to a few hundred kilobits per second — while the phone's own data stays fast.
 - Measured on the developer's T-Mobile line with the hotspot allowance used up: 0.21 Mbps through the hotspot versus 306 Mbps through FastNet, same SIM, on a Mac. T-Mobile is the only carrier measured so far; other carriers will differ.
-- Platforms: macOS on Apple Silicon, Windows 10/11, and iPhone (the free ProxyDeck app). iPhone only — no Android.
+- Platforms: macOS 13+ on Apple Silicon and Intel Macs (Intel support is new and still being tested), Windows 10/11, and iPhone (the free ProxyDeck app). iPhone only — no Android.
 - How it connects: Mac over a USB cable or a direct Wi-Fi link; Windows joins the iPhone's Wi-Fi and pairs with a QR code once.
 - Pricing: free for the first 2 hours of connected time with no account, then a single $29 license (one-time, not a subscription).
 - Limits: the iPhone app must stay open on screen while connected; it does not change a mobile plan's terms, and how a carrier accounts for traffic is the carrier's decision.

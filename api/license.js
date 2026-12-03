@@ -65,7 +65,7 @@ a{color:var(--accent);text-decoration:none}
 <p style="color:#cfcfcf;margin:0 0 12px">Open this page on the computer you want to connect. FastNet Connect installs on a Mac or a Windows PC, not on an iPhone, and this key works on both.</p>
 <a class="dl" href="/download">⤓&nbsp; Download for Mac</a>
 <a class="dl" href="/windows" style="margin-left:8px">⤓&nbsp; Download for Windows</a>
-<p class="tip" style="margin-top:12px">Mac: Apple Silicon, macOS 13 or later. Windows: 10 or 11, and the Windows page shows each warning Windows displays for the installer. Bought from inside the app? It is already installed, so go straight to step 3.</p>
+<p class="tip" style="margin-top:12px">Mac: macOS 13 or later, Apple Silicon or Intel. Windows: 10 or 11, and the Windows page shows each warning Windows displays for the installer. Bought from inside the app? It is already installed, so go straight to step 3.</p>
 
 <div class="label" style="margin-top:32px">2 · Your license key</div>
 <div class="key" id="key">${esc(license)}</div>
