@@ -129,10 +129,14 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* A customer's own words, quoted with permission. */
-.quote { margin: 28px 0 0; max-width: 780px; padding: 22px 24px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; background: var(--surface); }
-.quote blockquote { margin: 0; color: var(--text); font-size: 17px; line-height: 1.6; }
-.quote figcaption { margin-top: 12px; padding: 0; color: var(--muted); font-size: 14px; }
-.quote figcaption strong { color: var(--text); margin-right: 4px; }
+.quote { margin: 0; padding: 30px 32px; border: 1px solid #2b4170; border-radius: 16px; background: linear-gradient(180deg, #131d30, #0e131d); }
+.quote .q-eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 650; margin: 0 0 14px; }
+.quote blockquote { margin: 0; color: var(--text); font-size: clamp(19px, 2.3vw, 25px); line-height: 1.5; font-weight: 500; letter-spacing: -.01em; }
+.quote blockquote strong { color: #fff; font-weight: 650; background: linear-gradient(transparent 64%, rgba(138, 180, 255, .3) 0); }
+.quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.quote figcaption strong { display: block; color: var(--text); font-size: 15.5px; }
+.quote .q-who { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--button); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 600px) { .quote { padding: 22px 20px; } }
 </style>
 </head>
 <body>
@@ -169,8 +173,9 @@ footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--mute
   <section class="content" aria-label="What a customer says">
     <div class="container">
       <figure class="quote">
-        <blockquote><p>&ldquo;FastNet is a superior replacement for PairVPN&rsquo;s tethering feature. Installation, activation, and operation are easy and straightforward. FastNet is rock solid with no disconnects while using it for hours at a time. My Windows 11 laptop experienced full cellular bandwidth with no connection lags through my iPhone. Highly recommended!&rdquo;</p></blockquote>
-        <figcaption><strong>Paul C.</strong> Windows 11 laptop with an iPhone 17 on T-Mobile. A customer, quoted with permission.</figcaption>
+        <p class="q-eyebrow">From a customer</p>
+        <blockquote><p>&ldquo;FastNet is a <strong>superior replacement for PairVPN&rsquo;s tethering feature</strong>. Installation, activation, and operation are easy and straightforward. FastNet is <strong>rock solid with no disconnects</strong> while using it for hours at a time. My Windows 11 laptop experienced <strong>full cellular bandwidth</strong> with no connection lags through my iPhone. Highly recommended!&rdquo;</p></blockquote>
+        <figcaption><span class="q-who" aria-hidden="true">PC</span><span><strong>Paul C.</strong>Windows 11 laptop with an iPhone 17 on T-Mobile. Quoted with permission.</span></figcaption>
       </figure>
     </div>
   </section>
