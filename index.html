@@ -567,32 +567,79 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
 
 })();
 // Lead the page with the visitor's own platform (a client-side layer; the
-// default/crawled view is the Mac one).
+// default/crawled view is the Mac one). ?os=ios, android, windows or mac
+// previews each.
 (function () {
   try {
     var force = new URLSearchParams(location.search).get('os');
-    var isIOS = force === 'ios' || (force !== 'windows' && force !== 'mac' && (/iPhone|iPad|iPod/.test(navigator.platform) || /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)));
-    if (isIOS) {
-      // Someone reading this on the iPhone itself cannot install the computer
-      // app from here. Give them the half they can do now, and a way to get
-      // the page onto their computer for the other half.
-      document.documentElement.setAttribute('data-os', 'ios');
-      var dl = document.getElementById('hero-dl');
-      if (dl) { dl.textContent = 'Get the free iPhone app'; dl.setAttribute('href', 'https://apps.apple.com/app/id6777330755'); dl.setAttribute('data-download', 'ios-appstore'); }
-      var buy = document.querySelector('#apps .button.secondary');
+    var isIOS = force === 'ios' || (!force && (/iPhone|iPad|iPod/.test(navigator.platform) || /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)));
+    var isAndroid = force === 'android' || (!force && /Android/.test(navigator.userAgent));
+    if (isIOS || isAndroid) {
+      // Someone reading this on a phone cannot install the computer app from
+      // here: on 2026-12-03 all four taps on "Download for Mac" came from
+      // phones, three of them Android. No button on a phone fetches an
+      // installer; "Send this page to my computer" takes its place.
+      document.documentElement.setAttribute('data-os', isIOS ? 'ios' : 'android');
       var src = encodeURIComponent((window.fnSource || 'direct') + '-handoff');
       var handoff = location.origin + '/?utm_source=' + src;
-      if (buy) {
-        buy.textContent = 'Send this page to my computer';
-        buy.setAttribute('data-download', 'handoff');
-        buy.setAttribute('href', 'mailto:?subject=' + encodeURIComponent('FastNet for my computer') + '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff));
-        buy.addEventListener('click', function (ev) {
+      var sendButton = function (a) {
+        a.textContent = 'Send this page to my computer';
+        a.setAttribute('data-download', 'handoff');
+        a.setAttribute('href', 'mailto:?subject=' + encodeURIComponent('FastNet for my computer') + '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff));
+        a.addEventListener('click', function (ev) {
           if (navigator.share) {
             ev.preventDefault();
             navigator.share({ title: 'FastNet', text: 'Open this on the Mac or Windows PC', url: handoff }).catch(function () {});
           }
         });
+        return a;
+      };
+      var dl = document.getElementById('hero-dl');
+      var buy = document.querySelector('#apps .button.secondary');
+      var other = document.getElementById('hero-dl-other');
+
+      // The install step further down: its two download buttons give way to
+      // one that sends the page to the computer.
+      var setup = document.getElementById('mac-setup');
+      var plats = setup && setup.querySelector('.platforms');
+      if (plats) {
+        plats.querySelectorAll('.button').forEach(function (b) { b.remove(); });
+        var where = document.createElement('p');
+        where.innerHTML = 'This step happens on the computer, not on this phone. Send this page there, or open <strong>getfastnet.com</strong> on it.';
+        where.style.marginTop = '16px';
+        var send = sendButton(document.createElement('a'));
+        send.className = 'button';
+        send.style.marginTop = '14px';
+        plats.parentNode.insertBefore(send, plats.nextSibling);
+        plats.parentNode.insertBefore(where, send);
       }
+      // A text link to the installer becomes plain text.
+      document.querySelectorAll('a[href="/download"]:not(.button)').forEach(function (a) {
+        a.replaceWith(document.createTextNode(a.textContent));
+      });
+
+      if (isAndroid) {
+        // The phone side is an iPhone app. Say so before anything else, and
+        // leave the one thing that helps someone who also owns an iPhone.
+        if (dl) sendButton(dl);
+        if (buy) buy.remove();
+        var row = document.getElementById('apps');
+        if (row) {
+          var needs = document.createElement('p');
+          needs.className = 'notice';
+          needs.style.marginTop = '26px';
+          needs.innerHTML = '<strong>FastNet needs an iPhone.</strong> The phone side is ProxyDeck, an iPhone app. There is no Android version.';
+          row.parentNode.insertBefore(needs, row);
+          row.style.marginTop = '18px';
+        }
+        if (other) other.innerHTML = 'Have an iPhone as well as a Mac or Windows PC? Send this page to the computer and set it up there. Free for your first 2 hours, nothing to buy until it works for you.';
+        return;
+      }
+
+      // On the iPhone itself: the half they can do now, and a way to get the
+      // page onto their computer for the other half.
+      if (dl) { dl.textContent = 'Get the free iPhone app'; dl.setAttribute('href', 'https://apps.apple.com/app/id6777330755'); dl.setAttribute('data-download', 'ios-appstore'); }
+      if (buy) sendButton(buy);
       // Someone who typed the address, or tapped the website link inside
       // ProxyDeck (it carries no referrer; from the next app version it says
       // utm_source=proxydeck-app), most likely has the iPhone app already.
@@ -607,7 +654,6 @@ footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(-
         buy.classList.remove('secondary');
         dl.classList.add('secondary');
       }
-      var other = document.getElementById('hero-dl-other');
       if (other) {
         other.innerHTML = hasApp
           ? "Already have ProxyDeck on this iPhone? The other half, <strong>FastNet Connect</strong>, goes on your Mac or Windows PC: send this page there, or open <strong>getfastnet.com</strong> on it. New here? Get the free iPhone app first. Free for your first 2 hours, nothing to buy until it works for you."

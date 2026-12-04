@@ -2,7 +2,8 @@
 // Each page carries its own download buttons as plain HTML, in a row marked
 // .fn-btns near the top and another at the end; this file only adjusts them:
 //   - leads with the visitor's platform, or sends an iPhone reader to the
-//     half they can install from the phone,
+//     half they can install from the phone; an Android reader is told the
+//     phone side needs an iPhone,
 //   - shows what to do next once the Mac installer starts downloading,
 //   - keeps a slim download bar on screen between the two rows.
 // Loaded after ref.js, which sets window.fnSource.
@@ -13,7 +14,7 @@
     var ua = navigator.userAgent, pf = navigator.platform || '';
     var isIOS = force === 'ios' || (!force && (/iPhone|iPad|iPod/.test(pf) || /iPhone|iPad/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)));
     var isWin = force === 'windows' || (!force && !isIOS && (/Win/.test(pf) || /Windows/.test(ua)));
-    var isAndroid = !force && /Android/.test(ua);
+    var isAndroid = force === 'android' || (!force && /Android/.test(ua));
     var os = isIOS ? 'ios' : isWin ? 'windows' : 'mac';
     var rows = document.querySelectorAll('.fn-btns');
     if (!rows.length) return;
@@ -65,6 +66,21 @@
             '<strong>FastNet Connect</strong>, installs on your Mac or Windows PC: free for your first 2 hours ' +
             'connected, then $29 once.';
         }
+        return;
+      }
+      if (isAndroid) {
+        // Neither installer runs on an Android phone, and the phone side is an
+        // iPhone app. Say so, and leave the one thing that helps someone who
+        // also owns an iPhone.
+        row.innerHTML = '<a class="' + btn + '" data-download="handoff" href="mailto:?subject=' + encodeURIComponent('FastNet for my computer') +
+          '&body=' + encodeURIComponent('Open this on the Mac or Windows PC: ' + handoff) + '">Send this page to my computer</a>';
+        row.lastChild.addEventListener('click', share);
+        var needs = document.createElement('p');
+        needs.style.cssText = 'margin:20px 0 14px;color:#d6dfef;font-size:15px;line-height:1.5';
+        row.style.marginTop = '0';
+        needs.innerHTML = '<strong>FastNet needs an iPhone.</strong> The phone side is ProxyDeck, an iPhone app; there is no Android version. ' +
+          'Have an iPhone as well as a Mac or Windows PC? Send this page to the computer.';
+        row.parentNode.insertBefore(needs, row);
         return;
       }
       if (!mac || !win) return;
