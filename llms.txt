@@ -23,6 +23,16 @@ Key facts:
 - Use iPhone data on a Windows PC: https://getfastnet.com/blog/use-iphone-data-on-windows-pc
 - Why your iPhone hotspot slows after the allowance: https://getfastnet.com/blog/iphone-hotspot-throttle-fix
 
+## Hotspot limits by carrier (read from each carrier's own site, checked 2026-12-04)
+- Hotspot limits by carrier and plan, overview: https://getfastnet.com/hotspot-limits/
+- Verizon hotspot limit by plan: https://getfastnet.com/hotspot-limits/verizon
+- AT&T hotspot limit by plan: https://getfastnet.com/hotspot-limits/att
+- T-Mobile hotspot limit by plan: https://getfastnet.com/hotspot-limits/t-mobile
+- Visible hotspot limit by plan: https://getfastnet.com/hotspot-limits/visible
+- Cricket hotspot limit by plan: https://getfastnet.com/hotspot-limits/cricket
+- Metro by T-Mobile hotspot limit by plan: https://getfastnet.com/hotspot-limits/metro
+- Google Fi hotspot limit by plan: https://getfastnet.com/hotspot-limits/google-fi
+
 ## Alternatives
 - FastNet as a PairVPN alternative (Mac and Windows + iPhone): https://getfastnet.com/pairvpn-alternative
 - FastNet as a PdaNet alternative for iPhone: https://getfastnet.com/pdanet-alternative
