@@ -26,3 +26,6 @@ Key facts:
 ## Alternatives
 - FastNet as a PairVPN alternative (Mac and Windows + iPhone): https://getfastnet.com/pairvpn-alternative
 - FastNet as a PdaNet alternative for iPhone: https://getfastnet.com/pdanet-alternative
+- FastNet as a NetShare alternative for iPhone: https://getfastnet.com/netshare-alternative
+- FastNet as an EasyTether alternative for iPhone: https://getfastnet.com/easytether-alternative
+- FastNet compared with netpump (iPhone, Mac and Windows): https://getfastnet.com/netpump-alternative
