@@ -25,6 +25,7 @@ Key facts:
 
 ## Hotspot limits by carrier (read from each carrier's own site, checked 2026-12-04)
 - Hotspot limits by carrier and plan, overview: https://getfastnet.com/hotspot-limits/
+- Hotspot data calculator (how long 10, 15 or 50 GB lasts): https://getfastnet.com/hotspot-limits/calculator
 - Verizon hotspot limit by plan: https://getfastnet.com/hotspot-limits/verizon
 - AT&T hotspot limit by plan: https://getfastnet.com/hotspot-limits/att
 - T-Mobile hotspot limit by plan: https://getfastnet.com/hotspot-limits/t-mobile
@@ -35,6 +36,7 @@ Key facts:
 
 ## Alternatives
 - FastNet as a PairVPN alternative (Mac and Windows + iPhone): https://getfastnet.com/pairvpn-alternative
+- PairVPN IPA and Mac DMG downloads, current status: https://getfastnet.com/blog/pairvpn-ipa-dmg-download
 - FastNet as a PdaNet alternative for iPhone: https://getfastnet.com/pdanet-alternative
 - FastNet as a NetShare alternative for iPhone: https://getfastnet.com/netshare-alternative
 - FastNet as an EasyTether alternative for iPhone: https://getfastnet.com/easytether-alternative

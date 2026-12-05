@@ -5,5 +5,8 @@ Allow: /
 Disallow: /buy
 # Endpoints, not pages.
 Disallow: /api/
+# Cloudflare's own paths. It rewrites e-mail links to /cdn-cgi/l/email-protection,
+# which answers 404 to a crawler and was showing up in Search Console as an error.
+Disallow: /cdn-cgi/
 
 Sitemap: https://getfastnet.com/sitemap.xml
