@@ -142,7 +142,11 @@ export function serverEvent(request) {
   }
   if (url.pathname === '/buy') {
     const ref = url.searchParams.get('client_reference_id') || '';
-    const target = /^app_win_/.test(ref) ? 'app-windows' : /^app_/.test(ref) ? 'app-mac' : 'site';
+    // The apps always name the prompt that was clicked (app_trial,
+    // app_win_trial_low, …). A bare "app_" or "app_win_" is a program that
+    // lifted half an address out of a page, so it is not counted as the app.
+    const target = /^app_win_[a-z0-9]/i.test(ref) ? 'app-windows'
+      : /^app_(?!win_?$)[a-z0-9]/i.test(ref) ? 'app-mac' : 'site';
     return { kind: 'checkout', path: '/buy', target, source: ref };
   }
   return null;

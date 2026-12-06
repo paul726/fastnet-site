@@ -13,8 +13,10 @@ a { color: #8ab4ff; }
 <body>
 <p>Continuing to checkout&hellip; <a id="go" href="/buy/go?utm_medium=app">Continue</a></p>
 <script>
-// Buy buttons inside the Mac app open /buy?client_reference_id=app_<prompt>,
-// and /buy sends that here before Stripe. The app has no idea which
+// Buy buttons inside the Mac app open the buy address with a reference that
+// names the prompt that was clicked, and that address sends the buyer here
+// before Stripe. (No address is spelled out in this comment: programs that
+// scan pages request anything that looks like one.) The app has no idea which
 // partner link the buyer first arrived through; this browser does (ref.js
 // stored it under fn_aff for 30 days). Put the partner in front so the sale is
 // still credited, keep the in-app prompt after it, and go on to /buy/go, which

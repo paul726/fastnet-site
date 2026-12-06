@@ -53,6 +53,11 @@ assert.equal(stats.serverEvent(req('/')), null, 'page views come from the page, 
 assert.equal(stats.serverEvent(req('/buy?client_reference_id=linkedin__home')).target, 'site');
 assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_trial')).target, 'app-mac');
 assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_win_trial')).target, 'app-windows');
+assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_')).target, 'site', 'a bare app_ is a scanner, not the Mac app');
+assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_win_')).target, 'site', 'a bare app_win_ is a scanner, not the Windows app');
+assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_win')).target, 'site', 'nor is app_win');
+assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_trial_low')).target, 'app-mac');
+assert.equal(stats.serverEvent(req('/buy?client_reference_id=app_win_trial_low')).target, 'app-windows');
 
 // --- recording
 const env = { STATS: new FakeD1() };
