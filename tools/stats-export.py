@@ -30,7 +30,19 @@ WIN_FILE = "(target LIKE '%.exe' OR target LIKE '%.zip')"
 # The same visitor opened a page that day. A file or the payment link fetched
 # with no page view is a crawler, a link scanner, an update from inside the
 # app, or a browser that blocks the page's counter: counted apart.
-SAW_PAGE = f"(visitor || {DAY}) IN (SELECT visitor || {DAY} FROM events WHERE {SINCE} AND kind = 'view')"
+# A visitor that asked for the payment link and an installer within a second
+# of each other is a program requesting every link on the page, not a person
+# choosing: nobody clicks both that fast. Some of these run the page's script
+# first and so leave a page view; this keeps them apart all the same. (A
+# visitor's id lasts one day, so the id alone names the day.)
+def pair(bucket):
+    return (f"SELECT visitor FROM events WHERE {SINCE} AND kind IN ('checkout', 'download') "
+            f"GROUP BY visitor, {bucket} HAVING SUM(kind = 'checkout') > 0 AND SUM(kind = 'download') > 0")
+
+
+FOLLOWS_LINKS = f"visitor IN ({pair('ts / 2')} UNION {pair('(ts + 1) / 2')})"
+SAW_PAGE = (f"((visitor || {DAY}) IN (SELECT visitor || {DAY} FROM events WHERE {SINCE} AND kind = 'view')"
+            f" AND NOT {FOLLOWS_LINKS})")
 PAY_SITE = f"kind = 'checkout' AND target = 'site' AND {SAW_PAGE}"
 PAY_APP = "kind = 'checkout' AND target <> 'site'"
 

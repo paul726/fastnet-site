@@ -22,7 +22,19 @@ WIN_FILE = "(target LIKE '%.exe' OR target LIKE '%.zip')"
 # fetched with no page view at all is a crawler, a link scanner, an update
 # from inside the app, or a browser that blocks the page's counter; it is
 # counted apart so that it does not pass for a visitor who chose to download.
-SAW_PAGE = f"(visitor || {DAY}) IN (SELECT visitor || {DAY} FROM events WHERE {SINCE} AND kind = 'view')"
+# A visitor that asked for the payment link and an installer within a second
+# of each other is a program requesting every link on the page, not a person
+# choosing: nobody clicks both that fast. Some of these run the page's script
+# first and so leave a page view; this keeps them apart all the same. (A
+# visitor's id lasts one day, so the id alone names the day.)
+def pair(bucket):
+    return (f"SELECT visitor FROM events WHERE {SINCE} AND kind IN ('checkout', 'download') "
+            f"GROUP BY visitor, {bucket} HAVING SUM(kind = 'checkout') > 0 AND SUM(kind = 'download') > 0")
+
+
+FOLLOWS_LINKS = f"visitor IN ({pair('ts / 2')} UNION {pair('(ts + 1) / 2')})"
+SAW_PAGE = (f"((visitor || {DAY}) IN (SELECT visitor || {DAY} FROM events WHERE {SINCE} AND kind = 'view')"
+            f" AND NOT {FOLLOWS_LINKS})")
 
 
 def people(cond):
@@ -134,4 +146,5 @@ table("Buttons clicked", results["click"], [("name", ""), ("people", "people"), 
 table("Reached the payment page", results["checkout"], FETCHES)
 print("\n\"people\" opened a page first. \"no page seen\" fetched the file or the payment link with no page view that")
 print("day: crawlers, link scanners, updates from inside the app, or a browser that blocks the page's counter.")
+print("Also there: a visitor that asked for the payment link and an installer within a second of each other.")
 print("Payments themselves are in Stripe; each sale carries the same source label.")
