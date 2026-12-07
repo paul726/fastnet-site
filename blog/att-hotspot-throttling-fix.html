@@ -99,7 +99,7 @@ footer a:hover { color: var(--text); }
 
 <article>
   <div class="container">
-    <div class="meta">June 19, 2026 · 7 min read</div>
+    <div class="meta">June 19, 2026 · plan figures checked December 4, 2026 · 7 min read</div>
     <h1>AT&amp;T Hotspot Throttled to 128 kbps? Why It Happens — and How to Actually Fix It</h1>
     <aside class="fn-qa" aria-label="The short answer">
       <p class="fn-k">The short answer</p>
@@ -123,14 +123,15 @@ footer a:hover { color: var(--text); }
     <p>AT&amp;T's "unlimited" plans are unlimited for <strong>phone data</strong> — what your phone's own apps use. <strong>Mobile hotspot data</strong> is a separate, smaller bucket. Each plan includes a chunk of high-speed hotspot data; once you cross it, AT&amp;T throttles tethering to about <code>128 kbps</code> for the rest of your billing cycle. Your phone stays full speed the whole time. Only the tethered device gets choked — and 128 kbps is harsher than T-Mobile's or Verizon's ~600 kbps.</p>
 
     <h2>AT&amp;T hotspot allowances (2026)</h2>
-    <p>Exact numbers depend on your plan and change over time, but the rough shape in 2026:</p>
+    <p>AT&amp;T's current plans, as its own pages read on December 4, 2026 (allowances are per line):</p>
     <table>
       <tr><th>Plan</th><th>High-speed hotspot</th><th>After that</th></tr>
-      <tr><td>Unlimited Premium</td><td>~60 GB</td><td>Throttled (~128 kbps)</td></tr>
-      <tr><td>Unlimited Extra</td><td>~30 GB</td><td>Throttled (~128 kbps)</td></tr>
-      <tr><td>Unlimited Starter</td><td>Little to none</td><td>Throttled from the start</td></tr>
+      <tr><td>Elite 2.0</td><td>250 GB a month</td><td>128 Kbps</td></tr>
+      <tr><td>Premium 2.0</td><td>100 GB a month</td><td>128 Kbps</td></tr>
+      <tr><td>Extra 2.0</td><td>50 GB a month</td><td>128 Kbps</td></tr>
+      <tr><td>Value 2.0</td><td>3 GB a month</td><td>128 Kbps</td></tr>
     </table>
-    <p class="note">Check your exact allowance in the myAT&amp;T app under your plan details — the tiers and numbers shift, but the mechanism (hotspot cap → 128 kbps throttle) is constant.</p>
+    <p class="note">Check your exact allowance in the myAT&amp;T app under your plan details; older plans have their own. The mechanism is the same on all of them: a hotspot allowance, then 128 Kbps. Sources for the figures above are on <a href="/hotspot-limits/att">AT&amp;T hotspot limits by plan</a>.</p>
 
     <h2>How to confirm you're being throttled (60 seconds)</h2>
     <ol>
@@ -145,7 +146,7 @@ footer a:hover { color: var(--text); }
     <h3>2. Buy more hotspot data — works, but you're paying twice</h3>
     <p>AT&amp;T sells add-on hotspot data. It restores speed, but you're paying extra for data you arguably already have on the phone side.</p>
     <h3>3. Upgrade to a higher plan — more headroom, higher bill</h3>
-    <p>Moving from Extra to Premium pushes the cap from ~30 GB to ~60 GB, but doesn't remove it — heavy laptop use will still hit the wall, now at a higher monthly cost.</p>
+    <p>Moving from Extra 2.0 to Premium 2.0 pushes the cap from 50 GB to 100 GB, but doesn't remove it — heavy laptop use can still hit the wall, now at a higher monthly cost.</p>
     <h3>4. Use your phone data instead of your hotspot data — the durable fix</h3>
     <p>This is the one that actually solves it. Instead of letting AT&amp;T see your laptop's traffic as <em>tethered</em>, you route it so it leaves the phone as ordinary <strong>phone data</strong> — the unlimited, full-speed bucket. To the network it looks like the phone is browsing, so it never touches the hotspot cap.</p>
 
@@ -179,7 +180,7 @@ footer a:hover { color: var(--text); }
 
     <h2>The short version</h2>
     <p>AT&amp;T throttles your hotspot to just 128 kbps once you pass your plan's allowance, while your phone stays fast. Waiting, buying passes, or upgrading all just move or delay the cap. The durable fix is to use your <em>uncapped phone data</em> on the laptop by routing its traffic out as phone traffic — which is what <a href="/">FastNet</a> is built to do.</p>
-    <p class="note">Related: <a href="/blog/t-mobile-hotspot-throttling-fix">T-Mobile hotspot slow after 50 GB?</a> · <a href="/blog/verizon-hotspot-throttling-fix">Verizon hotspot slow after 30 GB?</a> · <a href="/blog/use-iphone-data-on-mac">How to use your iPhone's unlimited data on a Mac</a> · <a href="/blog/prepaid-hotspot-limits">Hotspot limits on prepaid plans</a>.</p>
+    <p class="note">Related: <a href="/blog/t-mobile-hotspot-throttling-fix">Does T-Mobile throttle the hotspot?</a> · <a href="/blog/verizon-hotspot-throttling-fix">Verizon hotspot slow after 30 GB?</a> · <a href="/blog/use-iphone-data-on-mac">How to use your iPhone's unlimited data on a Mac</a> · <a href="/blog/prepaid-hotspot-limits">Hotspot limits on prepaid plans</a>.</p>
   </div>
 </article>
 
