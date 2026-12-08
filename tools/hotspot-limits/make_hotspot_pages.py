@@ -191,7 +191,7 @@ def hub(carriers):
 
     <h2>FAQ</h2>
 {faq_html}
-    <p class="note">Related: <a href="/hotspot-limits/calculator">Hotspot data calculator: how long an allowance lasts</a> &middot; <a href="/blog/does-usb-tethering-use-hotspot-data">Does USB tethering use hotspot data?</a> &middot; <a href="/blog/make-iphone-hotspot-faster">How to make an iPhone hotspot faster</a> &middot; <a href="/blog/unlimited-data-but-hotspot-slow">Unlimited data but a slow hotspot</a>.</p>"""
+    <p class="note">Related: <a href="/hotspot-limits/calculator">Hotspot data calculator: how long an allowance lasts</a> &middot; <a href="/blog/how-to-check-hotspot-data-usage">How to check how much hotspot data you have left</a> &middot; <a href="/blog/does-usb-tethering-use-hotspot-data">Does USB tethering use hotspot data?</a> &middot; <a href="/blog/make-iphone-hotspot-faster">How to make an iPhone hotspot faster</a> &middot; <a href="/blog/unlimited-data-but-hotspot-slow">Unlimited data but a slow hotspot</a>.</p>"""
     return shell(url, title, desc, "Hotspot limits by carrier and plan", "Hotspot limits by carrier and plan",
                  max(2, round(words(body) / 240)), body, faq)
 
