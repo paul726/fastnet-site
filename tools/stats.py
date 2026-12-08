@@ -18,6 +18,10 @@ start = (now + off) // 86400 * 86400 - off - (days - 1) * 86400  # local midnigh
 DAY = f"date(ts + {off}, 'unixepoch')"
 SINCE = f"ts >= {start}"
 WIN_FILE = "(target LIKE '%.exe' OR target LIKE '%.zip')"
+# An installer counts as a download only on a computer that can run it. Half of
+# the "Windows downloads" of the first week were fetched on a phone, a tablet,
+# a Mac or Linux (2026-12-07); those are counted apart.
+FITS = f"((target LIKE '%.pkg' AND os = 'macOS') OR ({WIN_FILE} AND os = 'Windows'))"
 # The same visitor opened a page that day. An installer or the payment link
 # fetched with no page view at all is a crawler, a link scanner, an update
 # from inside the app, or a browser that blocks the page's counter; it is
@@ -46,8 +50,9 @@ QUERIES = {
         SELECT {DAY} AS day,
           {people("kind = 'view'")} AS visitors,
           SUM(kind = 'view') AS views,
-          {people(f"kind = 'download' AND target LIKE '%.pkg' AND {SAW_PAGE}")} AS mac,
-          {people(f"kind = 'download' AND {WIN_FILE} AND {SAW_PAGE}")} AS win,
+          {people(f"kind = 'download' AND target LIKE '%.pkg' AND os = 'macOS' AND {SAW_PAGE}")} AS mac,
+          {people(f"kind = 'download' AND {WIN_FILE} AND os = 'Windows' AND {SAW_PAGE}")} AS win,
+          {people(f"kind = 'download' AND NOT {FITS} AND {SAW_PAGE}")} AS dl_other,
           {people("kind = 'click' AND target = 'windows-store'")} AS store,
           {people("kind = 'click' AND target = 'ios-appstore'")} AS iphone,
           {people(f"kind = 'checkout' AND target = 'site' AND {SAW_PAGE}")} AS pay_site,
@@ -131,7 +136,7 @@ print(f"getfastnet.com, {span}: {total.get('visitors') or 0} visitors, {total.ge
 
 table("By day (people)", results["daily"], [
     ("day", "day"), ("visitors", "visitors"), ("views", "views"),
-    ("mac", "Mac download"), ("win", "Windows download"), ("store", "MS Store click"),
+    ("mac", "Mac download"), ("win", "Windows download"), ("dl_other", "on another device"), ("store", "MS Store click"),
     ("iphone", "App Store click"), ("pay_site", "payment page (site)"), ("pay_app", "payment page (from app)"),
     ("direct", "no page seen"),
 ])
@@ -147,4 +152,6 @@ table("Reached the payment page", results["checkout"], FETCHES)
 print("\n\"people\" opened a page first. \"no page seen\" fetched the file or the payment link with no page view that")
 print("day: crawlers, link scanners, updates from inside the app, or a browser that blocks the page's counter.")
 print("Also there: a visitor that asked for the payment link and an installer within a second of each other.")
+print("A download is counted on the system that can run it (the Mac file on a Mac, a Windows file on Windows);")
+print("\"on another device\" is an installer fetched on a phone, a tablet or another system.")
 print("Payments themselves are in Stripe; each sale carries the same source label.")

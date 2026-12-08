@@ -27,6 +27,10 @@ start = (now + off) // 86400 * 86400 - off - (days - 1) * 86400
 DAY = f"date(ts + {off}, 'unixepoch')"
 SINCE = f"ts >= {start} AND target <> 'stats-selftest'"  # a labelled test click, not a visitor
 WIN_FILE = "(target LIKE '%.exe' OR target LIKE '%.zip')"
+# An installer counts as a download only on a computer that can run it. Half of
+# the "Windows downloads" of the first week were fetched on a phone, a tablet,
+# a Mac or Linux (2026-12-07); those are counted apart.
+FITS = f"((target LIKE '%.pkg' AND os = 'macOS') OR ({WIN_FILE} AND os = 'Windows'))"
 # The same visitor opened a page that day. A file or the payment link fetched
 # with no page view is a crawler, a link scanner, an update from inside the
 # app, or a browser that blocks the page's counter: counted apart.
@@ -55,9 +59,10 @@ DAILY = f"""
     SELECT {DAY} AS day,
       {people("kind = 'view'")} AS visitors,
       SUM(kind = 'view') AS views,
-      {people(f"kind = 'download' AND {SAW_PAGE}")} AS dl,
-      {people(f"kind = 'download' AND target LIKE '%.pkg' AND {SAW_PAGE}")} AS mac,
-      {people(f"kind = 'download' AND {WIN_FILE} AND {SAW_PAGE}")} AS win,
+      {people(f"kind = 'download' AND {FITS} AND {SAW_PAGE}")} AS dl,
+      {people(f"kind = 'download' AND target LIKE '%.pkg' AND os = 'macOS' AND {SAW_PAGE}")} AS mac,
+      {people(f"kind = 'download' AND {WIN_FILE} AND os = 'Windows' AND {SAW_PAGE}")} AS win,
+      {people(f"kind = 'download' AND NOT {FITS} AND {SAW_PAGE}")} AS dl_other,
       {people("kind = 'click' AND target = 'windows-store'")} AS store,
       {people("kind = 'click' AND target = 'ios-appstore'")} AS iphone,
       {people(f"({PAY_SITE}) OR ({PAY_APP})")} AS pay,
@@ -107,7 +112,7 @@ meta = [
     {"label": "Read at", "value": f"{as_of} {zone}"},
 ]
 
-COUNTS = ["visitors", "views", "dl", "mac", "win", "store", "iphone", "pay", "pay_site", "pay_app", "direct"]
+COUNTS = ["visitors", "views", "dl", "mac", "win", "dl_other", "store", "iphone", "pay", "pay_site", "pay_app", "direct"]
 daily = [{"day": r["day"], **{c: number(r[c]) for c in COUNTS}, "as_of": as_of} for r in run(DAILY)]
 daily.append({"day": "all", **{c: sum(r[c] for r in daily) for c in COUNTS}, "as_of": as_of})
 
