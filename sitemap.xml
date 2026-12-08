@@ -152,7 +152,13 @@
   </url>
   <url>
     <loc>https://getfastnet.com/windows</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getfastnet.com/mac</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

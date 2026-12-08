@@ -147,8 +147,8 @@ def carrier_page(c):
 def hub(carriers):
     url = "https://getfastnet.com/hotspot-limits/"
     title = "Hotspot Limits by Carrier and Plan (2026): 7 US Carriers | FastNet"
-    desc = ("How much hotspot data each plan includes and what happens after, for Verizon, AT&T, T-Mobile, Visible, "
-            "Cricket, Metro and Google Fi. Read from each carrier's site, December 4, 2026.")
+    desc = ("Hotspot data on each plan and what happens when it runs out, for Verizon, AT&T, T-Mobile, Visible, "
+            "Cricket, Metro and Google Fi. Checked December 4, 2026.")
     faq = [
         ("Which phone plan has the most hotspot data?",
          "Among the plans we checked, AT&T Elite 2.0 and T-Mobile T-Mix Loaded include the most high-speed hotspot data, 250 GB a month. Verizon Unlimited Ultimate includes 200 GB."),

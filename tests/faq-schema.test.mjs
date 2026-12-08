@@ -9,7 +9,7 @@ const decode = (s) => s.replace(/<[^>]+>/g, '')
   .replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
   .replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
-for (const [file, count] of [['index.html', 17], ['windows.html', 8]]) {
+for (const [file, count] of [['index.html', 17], ['windows.html', 8], ['mac.html', 9]]) {
   const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const shown = [...html.matchAll(/<details><summary>(.*?)<\/summary>/gs)].map((m) => decode(m[1]));
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">\n(.*?)\n<\/script>/gs)].map((m) => JSON.parse(m[1]));

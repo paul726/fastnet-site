@@ -13,6 +13,7 @@ Key facts:
 
 ## Product
 - Home: https://getfastnet.com/
+- FastNet for Mac, download and setup: https://getfastnet.com/mac
 - FastNet for Windows: https://getfastnet.com/windows
 - ProxyDeck setup and support: https://getfastnet.com/proxydeck
 
