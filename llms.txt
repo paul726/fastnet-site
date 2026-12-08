@@ -3,11 +3,12 @@
 > FastNet gets a Mac or Windows PC online through an iPhone's regular cellular data instead of the carrier's throttled hotspot (tethering) allowance. A free iPhone companion app, ProxyDeck, relays the computer's traffic so it leaves the phone as the phone's own data rather than as tethered data. One-time purchase of $29, no subscription, covering both the Mac and Windows apps.
 
 Key facts:
+- Names: FastNet Connect is the desktop app (Mac and Windows). ProxyDeck (listed on the App Store as "ProxyDeck — Network Lab") is the free iPhone app it works with. FastNet is the name for the two together. Both are made by the same independent developer.
 - The problem it solves: most phone plans give the phone unlimited or large high-speed data but cap hotspot data at a small monthly allowance, then throttle tethered traffic once it is used up — often to a few hundred kilobits per second — while the phone's own data stays fast.
 - Measured on the developer's T-Mobile line with the hotspot allowance used up: 0.21 Mbps through the hotspot versus 306 Mbps through FastNet, same SIM, on a Mac. T-Mobile is the only carrier measured so far; other carriers will differ.
 - Platforms: macOS 13+ on Apple Silicon and Intel Macs (Intel support is new and still being tested), Windows 10/11, and iPhone (the free ProxyDeck app). iPhone only — no Android.
-- How it connects: Mac over a USB cable or a direct Wi-Fi link; Windows joins the iPhone's Wi-Fi and pairs with a QR code once.
-- Pricing: free for the first 2 hours of connected time with no account, then a single $29 license (one-time, not a subscription).
+- How it connects: a Mac over a USB cable or a direct device-to-device Wi-Fi link, with Personal Hotspot off. A Windows PC joins the iPhone's Wi-Fi network (away from home, its Personal Hotspot network, used only as the local link) and pairs with ProxyDeck by scanning a QR code once. While connected, all apps on the computer use the iPhone's connection, not only the browser.
+- Pricing: free for the first 2 hours of connected time with no account, then a single license (one-time, not a subscription): $29 until December 31, 2026, $39 from January 1, 2027. One license covers the Mac and the Windows app, on up to 3 computers in a household. The iPhone app is free and needs no license.
 - Limits: the iPhone app must stay open on screen while connected; it does not change a mobile plan's terms, and how a carrier accounts for traffic is the carrier's decision.
 
 ## Product
@@ -22,6 +23,17 @@ Key facts:
 - Use iPhone data on a Mac: https://getfastnet.com/blog/use-iphone-data-on-mac
 - Use iPhone data on a Windows PC: https://getfastnet.com/blog/use-iphone-data-on-windows-pc
 - Why your iPhone hotspot slows after the allowance: https://getfastnet.com/blog/iphone-hotspot-throttle-fix
+- How to get internet on a laptop while traveling, six options compared: https://getfastnet.com/blog/laptop-internet-while-traveling
+- Does USB tethering use hotspot data on iPhone? (yes): https://getfastnet.com/blog/does-usb-tethering-use-hotspot-data
+- iPhone hotspot keeps disconnecting, fixes for Mac and Windows: https://getfastnet.com/blog/iphone-hotspot-keeps-disconnecting
+- Get past a hotspot data limit on a Mac, five options compared: https://getfastnet.com/blog/get-past-hotspot-limit-mac
+- Does T-Mobile throttle the hotspot? Why it is slow, and the fix: https://getfastnet.com/blog/t-mobile-hotspot-throttling-fix
+- Verizon hotspot slow after the allowance: https://getfastnet.com/blog/verizon-hotspot-throttling-fix
+- AT&T hotspot throttled to 128 kbps: https://getfastnet.com/blog/att-hotspot-throttling-fix
+- Hotspot limits on prepaid plans (Visible, Cricket, US Mobile, Google Fi): https://getfastnet.com/blog/prepaid-hotspot-limits
+- Hotel Wi-Fi slow or limited to one device: https://getfastnet.com/blog/hotel-wifi-slow-use-cellular-laptop
+- Rural internet with no cable or fiber: https://getfastnet.com/blog/rural-internet-phone-data-computer
+- Internet for RV and van life: https://getfastnet.com/blog/rv-van-life-internet-iphone
 
 ## Hotspot limits by carrier (read from each carrier's own site, checked 2026-12-04)
 - Hotspot limits by carrier and plan, overview: https://getfastnet.com/hotspot-limits/
@@ -41,3 +53,5 @@ Key facts:
 - FastNet as a NetShare alternative for iPhone: https://getfastnet.com/netshare-alternative
 - FastNet as an EasyTether alternative for iPhone: https://getfastnet.com/easytether-alternative
 - FastNet compared with netpump (iPhone, Mac and Windows): https://getfastnet.com/netpump-alternative
+- PairVPN not working or missing from the App Store, where things stand: https://getfastnet.com/blog/pairvpn-not-working
+- PairVPN for Windows and iPhone, a maintained alternative: https://getfastnet.com/blog/pairvpn-windows-alternative

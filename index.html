@@ -29,17 +29,202 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "FastNet",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "macOS 13+, Windows 10, Windows 11",
-  "description": "FastNet gets a Mac or Windows PC online through an iPhone's regular cellular data instead of the carrier's throttled hotspot allowance. A free iPhone app, ProxyDeck, relays the computer's traffic so it leaves the phone as the phone's own data rather than as tethered data. One-time $29, no subscription, covering both the Mac and Windows apps.",
-  "offers": {
-    "@type": "Offer",
-    "price": "29.00",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://getfastnet.com/#org",
+      "name": "FastNet",
+      "url": "https://getfastnet.com/",
+      "sameAs": [
+        "https://apps.apple.com/app/id6777330755",
+        "https://apps.microsoft.com/detail/XPDKPF7NWDVHTH",
+        "https://x.com/big_brother_cc"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FastNet Connect",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13+, Windows 10, Windows 11",
+      "description": "FastNet gets a Mac or Windows PC online through an iPhone's regular cellular data instead of the carrier's throttled hotspot allowance. A free iPhone app, ProxyDeck, relays the computer's traffic so it leaves the phone as the phone's own data rather than as tethered data. One-time $29, no subscription, covering both the Mac and Windows apps.",
+      "offers": {
+        "@type": "Offer",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "@id": "https://getfastnet.com/#app",
+      "alternateName": "FastNet",
+      "url": "https://getfastnet.com/",
+      "publisher": {
+        "@id": "https://getfastnet.com/#org"
+      },
+      "softwareRequirements": "An iPhone with the free ProxyDeck app"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getfastnet.com/proxydeck#app",
+      "name": "ProxyDeck",
+      "alternateName": "ProxyDeck — Network Lab",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS",
+      "description": "The free iPhone app that works with FastNet Connect. It carries the computer's traffic so that it leaves the iPhone as the phone's own data. Made by the same developer as FastNet Connect.",
+      "url": "https://getfastnet.com/proxydeck",
+      "installUrl": "https://apps.apple.com/app/id6777330755",
+      "sameAs": [
+        "https://apps.apple.com/app/id6777330755"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://getfastnet.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does the App Store say ProxyDeck instead of FastNet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are two apps that work together: ProxyDeck — Network Lab is the free iPhone app, and FastNet Connect is the $29 app for your Mac or Windows PC. ProxyDeck also includes standalone network diagnostics that need no computer or purchase. Its Mac Bridge mode, which serves Windows PCs as well, connects to FastNet Connect only while ProxyDeck remains in the foreground."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does this work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Carriers track hotspot usage separately from phone data. FastNet Connect hands your computer's traffic to ProxyDeck on the iPhone, and ProxyDeck opens the connections itself, the way any app on the phone does. To the carrier, it looks like regular phone data, so it uses your unlimited phone data instead of your limited hotspot allowance. A Mac reaches the phone over USB or nearby peer-to-peer Wi-Fi; a Windows PC reaches it over the iPhone's Wi-Fi network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from PDANet+?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDANet+ pioneered this approach years ago and still works for some users. The differences: FastNet Connect is a native app for current macOS and for Windows 10 and 11, ProxyDeck is built for modern iOS, and the setup requires no terminal or manual proxy configuration. If PDANet+ already works for you, no need to switch. Where PdaNet+ stands on iPhone today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FastNet a PairVPN alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for the specific job of getting a Mac or a Windows PC online through a nearby iPhone. PairVPN's iOS app was removed from the App Store in October 2026 and its Android build has not been updated since 2023. FastNet Connect pairs with ProxyDeck, with a $29 one-time license and a foreground-only iPhone app. It does not replace PairVPN's remote home-network access or its Android client. What happened to PairVPN, and what changes on a Mac, and the same for a Windows PC."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why pay $29 if I can do this with iproxy + a SOCKS5 server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can. iproxy 1082 1082 plus a SOCKS5 server on iPhone is the same idea, free, and well-documented. FastNet is for people who want it to just work without terminal commands, manual port forwarding, or remembering to set the system proxy each time. If you're comfortable in terminal and only need it occasionally, the manual setup is fine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this be detected by my carrier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tethering detection usually relies on TTL inspection, User-Agent fingerprinting, and DNS heuristics. Because ProxyDeck's Mac Bridge uses the phone's TCP stack, traffic originates from the same network stack as other iPhone apps. No tool guarantees invisibility, and carriers may still infer usage from traffic patterns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What speeds can I expect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually whatever your cellular signal delivers. On a Mac over USB, Lightning-port iPhones cap around 280–320 Mbps because Lightning is USB 2.0, and USB-C iPhones (15 Pro and later) can push gigabit if the signal supports it. Over Wi-Fi, which is how a Windows PC connects, the wireless link between the two devices also plays a part. Real-world speeds depend on tower congestion and signal strength."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FastNet is a standard SOCKS5 proxy — the same technology used by millions of developers daily. How you use your cellular data is between you and your carrier. We recommend reviewing your carrier's terms of service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "On a Mac: USB or Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either works. USB is a direct cable link between your Mac and iPhone: most reliable, lowest latency, and the phone charges while connected. Wi-Fi is a direct device-to-device link (like AirDrop) — no cable, and you don't need to be on any network, just have Wi-Fi on. Either way your Mac's traffic leaves the phone as ordinary phone data, not tethered hotspot data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a Windows PC connect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Over Wi-Fi. The PC joins the iPhone's Wi-Fi network, which away from home is its Personal Hotspot network, and pairs with ProxyDeck by scanning a code once. That network is only the local link between the two devices: the PC's internet traffic is handed to ProxyDeck, which sends it out as the phone's own. Download and setup for Windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with my carrier, and outside the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FastNet does not depend on a particular carrier or country. Your computer's traffic leaves the iPhone as ordinary phone data on whatever SIM is in it, which covers T-Mobile, Verizon, AT&T, Mint Mobile, Visible, and Cricket in the US as well as carriers elsewhere. It helps when your plan gives the hotspot less data or speed than the phone itself. If it does not work on your carrier, the 30-day refund applies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which computers and phones are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Macs on macOS 13 or later, both Apple Silicon and Intel, and PCs on Windows 10 or 11, both x64 and ARM64. One license covers both. The phone has to be an iPhone on iOS 16 or later. Intel Mac support is new and still being tested. Linux, Chromebooks and Android phones are not supported."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many computers and iPhones does one license cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to 3 computers in your household, Macs and Windows PCs in any mix. The license goes on the computer, not on the phone. ProxyDeck on the iPhone is free and needs no license, so everyone in the family can install it and use whichever iPhone is at hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to jailbreak my iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FastNet works on stock iOS 16+, no jailbreak needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Everything runs locally on your devices. FastNet has no servers, collects no data, and requires no account. Your traffic goes directly from your computer to your iPhone to the carrier — we never see it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FastNet Connect runs without a license for your first 2 hours of connected time, with no card or email. Only time your computer is actually online through your iPhone counts. The app tells you 10 minutes before the trial runs out; after that it needs the $29 one-time license. ProxyDeck on the iPhone is free either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it doesn't work for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try it before you pay: the free trial is there so you can check your carrier and setup first. If you buy and it still doesn't work out, there is a 30-day money-back guarantee, no questions asked. Email us at pjiang726@gmail.com."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 

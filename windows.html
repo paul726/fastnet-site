@@ -129,6 +129,117 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 .quote .q-who { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--button); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
 @media (max-width: 600px) { .quote { padding: 22px 20px; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://getfastnet.com/#org",
+      "name": "FastNet",
+      "url": "https://getfastnet.com/",
+      "sameAs": [
+        "https://apps.apple.com/app/id6777330755",
+        "https://apps.microsoft.com/detail/XPDKPF7NWDVHTH",
+        "https://x.com/big_brother_cc"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getfastnet.com/windows#app",
+      "name": "FastNet Connect for Windows",
+      "alternateName": "FastNet",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11 (x64 and ARM64)",
+      "description": "Puts a Windows PC online through an iPhone's regular cellular data. The PC joins the iPhone's Wi-Fi network and pairs with the free ProxyDeck iPhone app by scanning a code once; while connected, all apps on the PC use the iPhone's connection.",
+      "url": "https://getfastnet.com/windows",
+      "sameAs": [
+        "https://apps.microsoft.com/detail/XPDKPF7NWDVHTH"
+      ],
+      "softwareRequirements": "An iPhone with the free ProxyDeck app",
+      "publisher": {
+        "@id": "https://getfastnet.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "description": "One-time license that also covers the Mac app. The first 2 hours of connected time are free."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is FastNet signed? Who is the publisher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every release is signed through Microsoft's Trusted Signing service, with a certificate issued to ZHENG JIANG, the developer of FastNet, that chains to Microsoft's trusted root. Windows shows that verified name, trusts the signature, and Smart App Control allows it. Right-click the download, choose Properties then Digital Signatures, to see it for yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the installer change on my PC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It copies the app into Program Files, adds a Start menu shortcut, and registers fastnet: links so the Activate button on the license page can open the app. When you click Connect, the app adds one inbound firewall rule for itself and creates a network adapter named FastNet using Wintun, the open-source driver from the WireGuard project. The adapter is removed when you close the app. Uninstalling from Windows Settings removes the app, the link registration and the firewall rule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My antivirus stopped it. What now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some security software blocks any app that creates a new network adapter. If FastNet says it could not create its network adapter, allow FastNet Connect in your security software and start it again. A Windows restart that is still pending from an update can cause the same message."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The installer won't start, or says \"Unable to execute file in the temporary directory\"",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is security software or a workplace policy blocking the installer as it unpacks, not a problem with the file (it is signed and trusted). Try, in order: right-click FastNetConnect-Setup-x64.exe, choose Properties, tick Unblock and click OK; right-click and choose Run as administrator; or pause your antivirus's real-time protection for a minute, run it, then turn it back on. Still stuck? Use the no-install version (ARM64) — unzip and run FastNetConnect.exe, nothing to unpack — or email pjiang726@gmail.com and I'll sort it out with you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the whole PC go through the iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. While it says Connected, all apps on the PC use the iPhone's connection, not only the browser. When you disconnect or close the app, the PC is back on its own network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the license the same as on the Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. One FastNet license ($29, one-time) unlocks both the Mac and the Windows app. On the page you get after buying, click Activate in FastNet Connect, or copy the key and paste it under Enter license key in the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "It says Connected but nothing loads. What now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click Diagnose at the bottom of the FastNet Connect window. It checks each part of the connection in turn, from this PC to the iPhone to an ordinary web request, and says which one fails and what to do. Copy report puts the details on the clipboard if you want to send them to support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with an Android phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The phone side is ProxyDeck for iPhone."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <script src="/price.js"></script>
