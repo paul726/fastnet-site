@@ -1,0 +1,329 @@
+{
+  "title": "Hotspot data allowances on US phone plans",
+  "checked_on": "2026-12-04",
+  "page": "https://getfastnet.com/hotspot-limits/",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "credit": "FastNet, https://getfastnet.com/hotspot-limits/",
+  "method": "Every figure was read from the carrier's own pages on the date above. Where a carrier's pages disagree or say nothing, the entry says so instead of picking a number. hotspot_gb_per_month is filled only where the page states a monthly figure; null means unlimited, unstated or not a monthly allowance, as hotspot_included explains.",
+  "not_covered": [
+    "Mint Mobile",
+    "US Mobile"
+  ],
+  "carriers": [
+    {
+      "carrier": "Verizon",
+      "details": "https://getfastnet.com/hotspot-limits/verizon",
+      "sources": [
+        {
+          "title": "important plan information",
+          "url": "https://www.verizon.com/support/important-plan-information/"
+        },
+        {
+          "title": "mobile hotspot FAQs",
+          "url": "https://www.verizon.com/support/mobile-hotspot-faqs/"
+        },
+        {
+          "title": "plans page",
+          "url": "https://www.verizon.com/plans/unlimited/myplan"
+        },
+        {
+          "title": "hotspot perk FAQs",
+          "url": "https://www.verizon.com/support/hotspot-perk-faqs/"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "Simplicity Plan",
+          "hotspot_included": "10 GB a month",
+          "hotspot_gb_per_month": 10,
+          "after_allowance": "1 Mbps"
+        },
+        {
+          "plan": "Unlimited Plus",
+          "hotspot_included": "30 GB a month",
+          "hotspot_gb_per_month": 30,
+          "after_allowance": "3 Mbps on 5G Ultra Wideband, 600 Kbps otherwise"
+        },
+        {
+          "plan": "Unlimited Ultimate",
+          "hotspot_included": "200 GB a month",
+          "hotspot_gb_per_month": 200,
+          "after_allowance": "6 Mbps (plan terms) or 4 Mbps (hotspot FAQ)"
+        },
+        {
+          "plan": "Unlimited Welcome",
+          "hotspot_included": "None",
+          "hotspot_gb_per_month": 0,
+          "after_allowance": ""
+        }
+      ]
+    },
+    {
+      "carrier": "AT&T",
+      "details": "https://getfastnet.com/hotspot-limits/att",
+      "sources": [
+        {
+          "title": "wireless plans page",
+          "url": "https://www.att.com/plans/wireless/"
+        },
+        {
+          "title": "using the hotspot",
+          "url": "https://www.att.com/support/article/wireless/KM1009376/"
+        },
+        {
+          "title": "support article",
+          "url": "https://www.att.com/support/article/wireless/KM1090171/"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "Elite 2.0",
+          "hotspot_included": "250 GB a month per line",
+          "hotspot_gb_per_month": 250,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Premium 2.0",
+          "hotspot_included": "100 GB a month per line",
+          "hotspot_gb_per_month": 100,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Extra 2.0",
+          "hotspot_included": "50 GB a month per line",
+          "hotspot_gb_per_month": 50,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Value 2.0",
+          "hotspot_included": "3 GB a month per line",
+          "hotspot_gb_per_month": 3,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "AT&T 55+",
+          "hotspot_included": "10 GB a month",
+          "hotspot_gb_per_month": 10,
+          "after_allowance": "128 Kbps"
+        }
+      ]
+    },
+    {
+      "carrier": "T-Mobile",
+      "details": "https://getfastnet.com/hotspot-limits/t-mobile",
+      "sources": [
+        {
+          "title": "plans page",
+          "url": "https://www.t-mobile.com/cell-phone-plans"
+        },
+        {
+          "title": "internet service policy",
+          "url": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service"
+        },
+        {
+          "title": "mobile hotspot",
+          "url": "https://www.t-mobile.com/support/plans-features/smartphone-mobile-hotspot-wi-fi-sharing--tethering"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "T-Mix Loaded",
+          "hotspot_included": "250 GB a month at high speed",
+          "hotspot_gb_per_month": 250,
+          "after_allowance": "Up to 600 kbps (general policy)"
+        },
+        {
+          "plan": "T-Mix More",
+          "hotspot_included": "60 GB a month at high speed",
+          "hotspot_gb_per_month": 60,
+          "after_allowance": "Up to 600 kbps (general policy)"
+        },
+        {
+          "plan": "T-Mix Standard",
+          "hotspot_included": "None at high speed",
+          "hotspot_gb_per_month": 0,
+          "after_allowance": "Unlimited at 3G speed"
+        },
+        {
+          "plan": "T-Mix Saver",
+          "hotspot_included": "Not stated on the plans page",
+          "hotspot_gb_per_month": null,
+          "after_allowance": ""
+        }
+      ]
+    },
+    {
+      "carrier": "Visible",
+      "details": "https://getfastnet.com/hotspot-limits/visible",
+      "sources": [
+        {
+          "title": "visible.com/plans",
+          "url": "https://www.visible.com/plans"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "Visible",
+          "hotspot_included": "Unlimited data",
+          "hotspot_gb_per_month": null,
+          "after_allowance": "Capped at 5 Mbps from the start",
+          "unlimited_hotspot_data": true
+        },
+        {
+          "plan": "Visible+",
+          "hotspot_included": "Unlimited data",
+          "hotspot_gb_per_month": null,
+          "after_allowance": "Capped at 10 Mbps from the start",
+          "unlimited_hotspot_data": true
+        },
+        {
+          "plan": "Visible+ Pro",
+          "hotspot_included": "Unlimited data",
+          "hotspot_gb_per_month": null,
+          "after_allowance": "Capped at 15 Mbps from the start",
+          "unlimited_hotspot_data": true
+        }
+      ]
+    },
+    {
+      "carrier": "Cricket Wireless",
+      "details": "https://getfastnet.com/hotspot-limits/cricket",
+      "sources": [
+        {
+          "title": "phone plans",
+          "url": "https://www.cricketwireless.com/plans/phone"
+        },
+        {
+          "title": "plan terms",
+          "url": "https://www.cricketwireless.com/cell-phone-plans/all-plans"
+        },
+        {
+          "title": "add-ons",
+          "url": "https://www.cricketwireless.com/plans/features"
+        },
+        {
+          "title": "support page",
+          "url": "https://www.cricketwireless.com/support/account-management/view-data-usage"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "Supreme Unlimited",
+          "hotspot_included": "50 GB a month",
+          "hotspot_gb_per_month": 50,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Smart Unlimited",
+          "hotspot_included": "15 GB a month",
+          "hotspot_gb_per_month": 15,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Select Unlimited",
+          "hotspot_included": "None; 10 GB add-on for $10",
+          "hotspot_gb_per_month": 0,
+          "after_allowance": "128 Kbps"
+        },
+        {
+          "plan": "Sensible 10GB, 12-Month and 3-Month Unlimited",
+          "hotspot_included": "None",
+          "hotspot_gb_per_month": 0,
+          "after_allowance": ""
+        }
+      ]
+    },
+    {
+      "carrier": "Metro by T-Mobile",
+      "details": "https://getfastnet.com/hotspot-limits/metro",
+      "sources": [
+        {
+          "title": "phone plans page",
+          "url": "https://www.metrobyt-mobile.com/phone-plans"
+        },
+        {
+          "title": "open internet policy",
+          "url": "https://www.metrobyt-mobile.com/terms-and-conditions/open-internet"
+        },
+        {
+          "title": "add-ons page",
+          "url": "https://www.metrobyt-mobile.com/phone-plans/add-on-services"
+        },
+        {
+          "title": "support page",
+          "url": "https://www.metrobyt-mobile.com/support/account/usage"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "$60 plan",
+          "hotspot_included": "25 GB a month",
+          "hotspot_gb_per_month": 25,
+          "after_allowance": "Slowed; speed not stated"
+        },
+        {
+          "plan": "$50 plan",
+          "hotspot_included": "8 GB a month",
+          "hotspot_gb_per_month": 8,
+          "after_allowance": "Slowed; speed not stated"
+        },
+        {
+          "plan": "$35 and $30 plans",
+          "hotspot_included": "10 GB a month",
+          "hotspot_gb_per_month": 10,
+          "after_allowance": "Slowed; speed not stated"
+        },
+        {
+          "plan": "$40 and $25 plans",
+          "hotspot_included": "None listed",
+          "hotspot_gb_per_month": null,
+          "after_allowance": ""
+        }
+      ]
+    },
+    {
+      "carrier": "Google Fi",
+      "details": "https://getfastnet.com/hotspot-limits/google-fi",
+      "sources": [
+        {
+          "title": "plans page",
+          "url": "https://fi.google.com/about/plans"
+        },
+        {
+          "title": "data limits",
+          "url": "https://support.google.com/fi/answer/9462101"
+        },
+        {
+          "title": "tethering",
+          "url": "https://support.google.com/fi/answer/6182204"
+        }
+      ],
+      "plans": [
+        {
+          "plan": "Unlimited Premium",
+          "hotspot_included": "50 GB a month per person",
+          "hotspot_gb_per_month": 50,
+          "after_allowance": "Not stated by Google"
+        },
+        {
+          "plan": "Unlimited Standard",
+          "hotspot_included": "25 GB a month per person",
+          "hotspot_gb_per_month": 25,
+          "after_allowance": "Not stated by Google"
+        },
+        {
+          "plan": "Unlimited Essentials",
+          "hotspot_included": "None",
+          "hotspot_gb_per_month": 0,
+          "after_allowance": ""
+        },
+        {
+          "plan": "Flexible",
+          "hotspot_included": "Uses plan data at $10 per GB",
+          "hotspot_gb_per_month": null,
+          "after_allowance": "256 kbps after 15 GB unless you pay to continue"
+        }
+      ]
+    }
+  ]
+}

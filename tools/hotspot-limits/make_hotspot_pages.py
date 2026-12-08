@@ -183,6 +183,9 @@ def hub(carriers):
 
 """ + "\n\n".join(blocks) + f"""
 
+    <h2>Use this data</h2>
+    <p>The same figures are available as <a href="/hotspot-limits/data.json">JSON</a> and <a href="/hotspot-limits/data.csv">CSV</a>, with the carrier pages each one came from. They are free to use and republish under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: credit &ldquo;FastNet, getfastnet.com/hotspot-limits/&rdquo; and keep the date they were checked.</p>
+
     <h2>Not on this page yet</h2>
     <p>Mint Mobile and US Mobile are missing because we could not read their plan pages on {CHECKED}. Figures for US Mobile and Mint from November are in <a href="/blog/prepaid-hotspot-limits">hotspot limits on prepaid plans</a>.</p>
 

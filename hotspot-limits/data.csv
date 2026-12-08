@@ -1,0 +1,29 @@
+carrier,plan,hotspot_included,hotspot_gb_per_month,after_allowance,checked_on,details
+Verizon,Simplicity Plan,10 GB a month,10,1 Mbps,2026-12-04,https://getfastnet.com/hotspot-limits/verizon
+Verizon,Unlimited Plus,30 GB a month,30,"3 Mbps on 5G Ultra Wideband, 600 Kbps otherwise",2026-12-04,https://getfastnet.com/hotspot-limits/verizon
+Verizon,Unlimited Ultimate,200 GB a month,200,6 Mbps (plan terms) or 4 Mbps (hotspot FAQ),2026-12-04,https://getfastnet.com/hotspot-limits/verizon
+Verizon,Unlimited Welcome,None,0,,2026-12-04,https://getfastnet.com/hotspot-limits/verizon
+AT&T,Elite 2.0,250 GB a month per line,250,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/att
+AT&T,Premium 2.0,100 GB a month per line,100,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/att
+AT&T,Extra 2.0,50 GB a month per line,50,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/att
+AT&T,Value 2.0,3 GB a month per line,3,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/att
+AT&T,AT&T 55+,10 GB a month,10,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/att
+T-Mobile,T-Mix Loaded,250 GB a month at high speed,250,Up to 600 kbps (general policy),2026-12-04,https://getfastnet.com/hotspot-limits/t-mobile
+T-Mobile,T-Mix More,60 GB a month at high speed,60,Up to 600 kbps (general policy),2026-12-04,https://getfastnet.com/hotspot-limits/t-mobile
+T-Mobile,T-Mix Standard,None at high speed,0,Unlimited at 3G speed,2026-12-04,https://getfastnet.com/hotspot-limits/t-mobile
+T-Mobile,T-Mix Saver,Not stated on the plans page,,,2026-12-04,https://getfastnet.com/hotspot-limits/t-mobile
+Visible,Visible,Unlimited data,,Capped at 5 Mbps from the start,2026-12-04,https://getfastnet.com/hotspot-limits/visible
+Visible,Visible+,Unlimited data,,Capped at 10 Mbps from the start,2026-12-04,https://getfastnet.com/hotspot-limits/visible
+Visible,Visible+ Pro,Unlimited data,,Capped at 15 Mbps from the start,2026-12-04,https://getfastnet.com/hotspot-limits/visible
+Cricket Wireless,Supreme Unlimited,50 GB a month,50,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/cricket
+Cricket Wireless,Smart Unlimited,15 GB a month,15,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/cricket
+Cricket Wireless,Select Unlimited,None; 10 GB add-on for $10,0,128 Kbps,2026-12-04,https://getfastnet.com/hotspot-limits/cricket
+Cricket Wireless,"Sensible 10GB, 12-Month and 3-Month Unlimited",None,0,,2026-12-04,https://getfastnet.com/hotspot-limits/cricket
+Metro by T-Mobile,$60 plan,25 GB a month,25,Slowed; speed not stated,2026-12-04,https://getfastnet.com/hotspot-limits/metro
+Metro by T-Mobile,$50 plan,8 GB a month,8,Slowed; speed not stated,2026-12-04,https://getfastnet.com/hotspot-limits/metro
+Metro by T-Mobile,$35 and $30 plans,10 GB a month,10,Slowed; speed not stated,2026-12-04,https://getfastnet.com/hotspot-limits/metro
+Metro by T-Mobile,$40 and $25 plans,None listed,,,2026-12-04,https://getfastnet.com/hotspot-limits/metro
+Google Fi,Unlimited Premium,50 GB a month per person,50,Not stated by Google,2026-12-04,https://getfastnet.com/hotspot-limits/google-fi
+Google Fi,Unlimited Standard,25 GB a month per person,25,Not stated by Google,2026-12-04,https://getfastnet.com/hotspot-limits/google-fi
+Google Fi,Unlimited Essentials,None,0,,2026-12-04,https://getfastnet.com/hotspot-limits/google-fi
+Google Fi,Flexible,Uses plan data at $10 per GB,,256 kbps after 15 GB unless you pay to continue,2026-12-04,https://getfastnet.com/hotspot-limits/google-fi

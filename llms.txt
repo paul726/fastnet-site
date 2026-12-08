@@ -37,6 +37,7 @@ Key facts:
 
 ## Hotspot limits by carrier (read from each carrier's own site, checked 2026-12-04)
 - Hotspot limits by carrier and plan, overview: https://getfastnet.com/hotspot-limits/
+- The same figures as data, free to reuse with credit (CC BY 4.0): https://getfastnet.com/hotspot-limits/data.json and https://getfastnet.com/hotspot-limits/data.csv
 - Hotspot data calculator (how long 10, 15 or 50 GB lasts): https://getfastnet.com/hotspot-limits/calculator
 - Verizon hotspot limit by plan: https://getfastnet.com/hotspot-limits/verizon
 - AT&T hotspot limit by plan: https://getfastnet.com/hotspot-limits/att
