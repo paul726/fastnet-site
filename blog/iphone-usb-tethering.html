@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone USB Tethering: How to Turn It On (Mac &amp; Windows)</title>
+<meta name="description" content="An iPhone has no USB tethering switch. It is Personal Hotspot over a cable: turn on Allow Others to Join, plug in, tap Trust. Steps for Mac and Windows.">
+<link rel="canonical" href="https://getfastnet.com/blog/iphone-usb-tethering">
+
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%233b82f6"/><path d="M14 50 L50 14 L34 50 L30 36 Z" fill="white"/></svg>'>
+
+<meta property="og:title" content="iPhone USB Tethering: How to Turn It On (Mac &amp; Windows)">
+<meta property="og:description" content="The switch, the cable, the Trust prompt, and what a Mac and a Windows PC show when USB tethering is working.">
+<meta property="og:url" content="https://getfastnet.com/blog/iphone-usb-tethering">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://getfastnet.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root {
+  --bg: #0a0a0a; --surface: #141414; --border: #222;
+  --text: #e8e8e8; --text2: #888; --text3: #cfcfcf; --accent: #3b82f6; --green: #22c55e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+nav { padding: 20px 0; border-bottom: 1px solid var(--border); }
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; text-decoration: none; color: var(--text); }
+.logo span { color: var(--accent); }
+nav .links a { color: var(--text2); text-decoration: none; font-size: 14px; margin-left: 20px; }
+nav .links a:hover { color: var(--text); }
+
+article { padding: 56px 0 40px; }
+article .meta { color: var(--text2); font-size: 13px; margin-bottom: 18px; }
+article h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.18; margin-bottom: 22px; }
+article h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.3; margin: 44px 0 14px; }
+article h3 { font-size: 19px; font-weight: 600; margin: 28px 0 10px; }
+article p { color: var(--text3); font-size: 17px; margin-bottom: 16px; }
+article ul, article ol { color: var(--text3); font-size: 17px; margin: 0 0 16px 22px; }
+article li { margin-bottom: 8px; }
+article strong { color: var(--text); }
+article a { color: var(--accent); text-decoration: none; }
+article a:hover { text-decoration: underline; }
+article code { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: 14px; }
+.lede { font-size: 19px; color: var(--text); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text3); vertical-align: top; }
+th { color: var(--text); font-weight: 600; }
+.cta { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; margin: 36px 0; }
+.cta h3 { margin-top: 0; color: var(--text); }
+.cta .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 10px; padding: 12px 20px; font-weight: 700; margin-top: 10px; }
+.cta .btn:hover { opacity: .92; text-decoration: none; }
+.note { color: var(--text2); font-size: 14px; }
+footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--text2); font-size: 14px; text-align: center; }
+footer a { color: var(--text2); text-decoration: none; margin: 0 12px; }
+footer a:hover { color: var(--text); }
+/* Answer box and download buttons (behaviour in /blog-cta.js) */
+.fn-qa { background: #0e1524; border: 1px solid #24365a; border-radius: 14px; padding: 22px 24px 20px; margin: 6px 0 30px; }
+.fn-qa .fn-k { color: #8ab4ff; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.fn-qa .fn-a { color: #e8e8e8; font-size: 17px; line-height: 1.55; margin-bottom: 10px; }
+.fn-proof { display: flex; gap: 10px; margin: 16px 0 6px; }
+.fn-proof div { flex: 1; background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 10px 14px; }
+.fn-proof b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.fn-proof b small { font-size: 13px; font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+.fn-proof .bad b { color: #f87171; }
+.fn-proof .good b { color: #22c55e; }
+.fn-proof span { display: block; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+.fn-qa .fn-cap, .fn-fine { color: #888; font-size: 13.5px; line-height: 1.5; margin-bottom: 0; }
+.fn-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+.fn-btns .fn-btn, #fn-bar .fn-btn { display: inline-block; background: #3b82f6; color: #fff; text-decoration: none; border: 1px solid #3b82f6; border-radius: 10px; padding: 12px 20px; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.fn-btns .fn-btn.alt { background: transparent; border-color: #2f3b52; color: #e8e8e8; font-weight: 600; }
+.fn-btns .fn-btn:hover, #fn-bar .fn-btn:hover { opacity: .92; text-decoration: none; }
+.fn-btns .fn-btn.alt:hover { border-color: #4b5d80; opacity: 1; }
+.fn-next { background: #0a0a0a; border: 1px solid #222; border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; color: #cfcfcf; font-size: 15px; line-height: 1.55; }
+.fn-next strong { color: #e8e8e8; }
+.fn-next ol { font-size: 15px; margin: 8px 0 8px 20px; }
+.fn-next li { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .fn-qa { padding: 18px 16px 16px; }
+  .fn-qa .fn-a { font-size: 16px; }
+  .fn-btns .fn-btn { flex: 1 1 100%; text-align: center; }
+  .fn-proof b { font-size: 22px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to turn on USB tethering on an iPhone, for a Mac or a Windows PC",
+  "description": "The switch, the cable, the Trust prompt, and what a Mac and a Windows PC show when USB tethering is working.",
+  "author": {
+    "@type": "Person",
+    "name": "Paul Jiang"
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "image": "https://getfastnet.com/og.png",
+  "mainEntityOfPage": "https://getfastnet.com/blog/iphone-usb-tethering",
+  "publisher": {
+    "@type": "Organization",
+    "name": "FastNet",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfastnet.com/og.png"
+    }
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is USB tethering on an iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no setting with that name. Open Settings, tap Personal Hotspot, and turn on Allow Others to Join. Then connect the iPhone to the computer with a USB cable and tap Trust on the phone if it asks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an iPhone have USB tethering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Apple calls it Personal Hotspot over USB. It uses the same switch as the Wi-Fi hotspot, and the cable carries the connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need iTunes for USB tethering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a Windows PC you need either Apple Devices or iTunes installed, because they bring Apple's USB driver. You do not have to open the app or sign in. A Mac needs nothing extra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does USB tethering use hotspot data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. USB tethering is Personal Hotspot over a cable, and it draws from the same hotspot allowance as the Wi-Fi hotspot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does USB tethering charge the iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The phone charges from the computer while it is connected, which is one reason to prefer the cable for long sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Personal Hotspot greyed out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apple's first check is that Cellular Data is turned on, under Settings and then Cellular. If it is, the usual causes are a plan that does not include hotspot use or a restriction set on the phone."
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+<script src="/price.js"></script>
+
+<nav>
+  <div class="container">
+    <a href="/" class="logo">Fast<span>Net</span></a>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </div>
+</nav>
+
+<article>
+  <div class="container">
+    <div class="meta">December 8, 2026 &middot; 5 min read</div>
+    <h1>How to turn on USB tethering on an iPhone, for a Mac or a Windows PC</h1>
+    <aside class="fn-qa" aria-label="The short answer">
+      <p class="fn-k">The short answer</p>
+      <p class="fn-a">An iPhone has no switch called USB tethering. It is Personal Hotspot over a cable: open Settings, tap Personal Hotspot, and turn on Allow Others to Join. Plug the phone into the computer and tap Trust. A Windows PC needs Apple Devices or iTunes installed first. A Mac needs nothing.</p>
+      <p class="fn-a">USB tethering draws from the same hotspot allowance as the Wi-Fi hotspot. If that allowance is used up, FastNet puts a Mac or Windows PC online through an app on the iPhone, on the phone&rsquo;s own data. Our speed test was on T-Mobile, so use the free 2 hours to check it on your line before paying.</p>
+      <div class="fn-btns">
+        <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
+        <a class="fn-btn alt" href="/windows" data-download="windows">Download for Windows</a>
+      </div>
+      <p class="fn-fine">Free for your first 2 hours of connected time, no card or email. Then $29 once for Mac and Windows together, with a 30-day refund. Needs a Mac on macOS 13+ or a Windows 10/11 PC, plus the free <a href="https://apps.apple.com/app/id6777330755">ProxyDeck</a> app on your iPhone.</p>
+    </aside>
+    <p class="lede">People who come from Android look for a USB tethering switch and do not find one. On an iPhone the cable is one of three ways to reach Personal Hotspot, next to Wi-Fi and Bluetooth, and all three turn on with the same switch. The steps below follow <a href="https://support.apple.com/en-us/111785" rel="nofollow">Apple&rsquo;s support page</a> as it read on December 8, 2026, with what the computer shows when it works.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>A plan that includes Personal Hotspot.</strong> Apple says Personal Hotspot needs a carrier that supports it, and that additional fees may apply.</li>
+      <li><strong>A cable that carries data.</strong> The one that came with the iPhone does. Many cheap cables only charge.</li>
+      <li><strong>On Windows, Apple&rsquo;s software.</strong> Apple says to have the latest Apple Devices or iTunes for Windows installed. Either one brings the driver. A Mac needs nothing extra.</li>
+    </ul>
+
+    <h2>Step 1: turn on Personal Hotspot on the iPhone</h2>
+    <ol>
+      <li>Open <strong>Settings</strong> and tap <strong>Personal Hotspot</strong>. On some iPhones it is under Cellular, then Personal Hotspot.</li>
+      <li>Turn on <strong>Allow Others to Join</strong>.</li>
+    </ol>
+    <p>If Personal Hotspot is dimmed, Apple&rsquo;s first check is that Cellular Data is on, under Settings and then Cellular. The other causes are in <a href="/blog/personal-hotspot-greyed-out-iphone">Personal Hotspot greyed out on iPhone</a>.</p>
+
+    <h2 id="mac">Step 2 on a Mac</h2>
+    <ol>
+      <li>Connect the iPhone to the Mac with the cable.</li>
+      <li>If the Mac asks whether to allow the accessory to connect, click <strong>Allow</strong>.</li>
+      <li>Unlock the iPhone. If it asks whether to trust this computer, tap <strong>Trust</strong>.</li>
+      <li>On the Mac open <strong>System Settings</strong>, then <strong>Network</strong>. A service called <strong>iPhone USB</strong> is in the list and shows as connected.</li>
+    </ol>
+    <p>A Mac that is also on a Wi-Fi network may go on using the Wi-Fi. To be sure the cable is carrying the traffic, turn Wi-Fi off on the Mac. To keep both, open the menu with three dots in Network settings, choose Set Service Order, and drag iPhone USB to the top.</p>
+
+    <h2 id="windows">Step 2 on a Windows PC</h2>
+    <ol>
+      <li>Install <strong>Apple Devices</strong> or <strong>iTunes</strong> from the Microsoft Store. You do not need to sign in or sync anything.</li>
+      <li>Connect the iPhone with the cable, unlock it, and tap <strong>Trust</strong> when it asks.</li>
+      <li>Press <code>Win + R</code>, type <code>ncpa.cpl</code> and press Enter. An adapter called <strong>Apple Mobile Device Ethernet</strong> is in the list and shows as connected.</li>
+    </ol>
+    <p>If the adapter does not appear, or says the cable is unplugged, the checks are in <a href="/blog/iphone-usb-tethering-not-working-windows">iPhone USB tethering not working on Windows</a>.</p>
+
+    <h2>How to tell it is working</h2>
+    <ul>
+      <li>The computer shows the connection named above: iPhone USB on a Mac, Apple Mobile Device Ethernet on Windows.</li>
+      <li>The iPhone has a green indicator at the top of its screen while a device is using it.</li>
+      <li>Turn Wi-Fi off on the computer and load a web page. If it loads, it came over the cable.</li>
+    </ul>
+
+    <h2>Turn it off when you are done</h2>
+    <p>Unplugging the cable ends the connection. Apple notes that Personal Hotspot stays active for as long as the phone is connected to the computer by USB, and recommends turning Personal Hotspot off when you do not need it: otherwise the computer might connect to it every time you plug the phone in. That matters if you plug in only to charge, because a computer with no other network can then start using your hotspot data without you noticing.</p>
+
+    <h2>USB or the Wi-Fi hotspot?</h2>
+    <div class="table-wrap"><table>
+      <tr><th></th><th>Stability</th><th>Battery</th><th>Uses the hotspot allowance?</th></tr>
+      <tr><td>USB cable</td><td>The steadiest of the three</td><td>The phone charges</td><td>Yes</td></tr>
+      <tr><td>Wi-Fi hotspot</td><td>Can drop when idle or far away</td><td>Drains quickly; the phone runs warm</td><td>Yes</td></tr>
+      <tr><td>Bluetooth</td><td>Steady at short range, and slow</td><td>Light</td><td>Yes</td></tr>
+    </table></div>
+    <p>The cable is the better choice for a long work session. It does not change what your carrier counts.</p>
+
+    <h2>USB tethering uses hotspot data</h2>
+    <p>A common belief is that a cable does not count. It does: USB, Wi-Fi and Bluetooth are three ways into the same feature, and the carrier counts all three against the plan&rsquo;s hotspot allowance. The reasons are in <a href="/blog/does-usb-tethering-use-hotspot-data">does USB tethering use hotspot data?</a>, and each carrier&rsquo;s allowance is in <a href="/hotspot-limits/">hotspot limits by carrier and plan</a>. To see how much you have left, see <a href="/blog/how-to-check-hotspot-data-usage">how to check hotspot data usage</a>.</p>
+
+    <h2>If the allowance is used up</h2>
+    <p>When the phone is still fast and the tethered computer is very slow, the hotspot allowance has run out, and no cable or setting changes that before the next bill. For that case there is FastNet, which is our app. The computer hands its traffic to an app on the iPhone, ProxyDeck, and the app sends it out as the phone&rsquo;s own data. On a Mac the link is the USB cable or a direct Wi-Fi connection, and Personal Hotspot stays off. Its limits: ProxyDeck has to stay open on the iPhone&rsquo;s screen, our speed figures come from one T-Mobile line, and it does not change your plan&rsquo;s terms. The first 2 hours of connected time are free, so you can find out on your own line.</p>
+
+    <h2>FAQ</h2>
+    <h3>Where is USB tethering on an iPhone?</h3>
+    <p>There is no setting with that name. Open Settings, tap Personal Hotspot, and turn on Allow Others to Join. Then connect the iPhone to the computer with a USB cable and tap Trust on the phone if it asks.</p>
+    <h3>Does an iPhone have USB tethering?</h3>
+    <p>Yes. Apple calls it Personal Hotspot over USB. It uses the same switch as the Wi-Fi hotspot, and the cable carries the connection.</p>
+    <h3>Do I need iTunes for USB tethering?</h3>
+    <p>On a Windows PC you need either Apple Devices or iTunes installed, because they bring Apple&rsquo;s USB driver. You do not have to open the app or sign in. A Mac needs nothing extra.</p>
+    <h3>Does USB tethering use hotspot data?</h3>
+    <p>Yes. USB tethering is Personal Hotspot over a cable, and it draws from the same hotspot allowance as the Wi-Fi hotspot.</p>
+    <h3>Does USB tethering charge the iPhone?</h3>
+    <p>Yes. The phone charges from the computer while it is connected, which is one reason to prefer the cable for long sessions.</p>
+    <h3>Why is Personal Hotspot greyed out?</h3>
+    <p>Apple&rsquo;s first check is that Cellular Data is turned on, under Settings and then Cellular. If it is, the usual causes are a plan that does not include hotspot use or a restriction set on the phone.</p>
+    <h2>The short version</h2>
+    <p>Turn on Allow Others to Join under Personal Hotspot, plug in, and tap Trust. A Windows PC needs Apple Devices or iTunes first. The computer shows iPhone USB on a Mac and Apple Mobile Device Ethernet on Windows. The cable is steadier than Wi-Fi and charges the phone, and it uses the same hotspot allowance.</p>
+    <p class="note">Related: <a href="/blog/iphone-usb-tethering-not-working-windows">USB tethering not working on Windows</a> &middot; <a href="/blog/does-usb-tethering-use-hotspot-data">Does USB tethering use hotspot data?</a> &middot; <a href="/blog/personal-hotspot-greyed-out-iphone">Personal Hotspot greyed out</a> &middot; <a href="/blog/make-iphone-hotspot-faster">Make an iPhone hotspot faster</a>.</p>
+  </div>
+</article>
+
+<footer>
+  <div class="container">
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="mailto:pjiang726@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<script src="/ref.js"></script>
+<script src="/blog-cta.js"></script>
+</body>
+</html>

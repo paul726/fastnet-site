@@ -26,6 +26,7 @@ Key facts:
 - Why your iPhone hotspot slows after the allowance: https://getfastnet.com/blog/iphone-hotspot-throttle-fix
 - How to get internet on a laptop while traveling, six options compared: https://getfastnet.com/blog/laptop-internet-while-traveling
 - How to check how much hotspot data you have left, by carrier: https://getfastnet.com/blog/how-to-check-hotspot-data-usage
+- How to turn on USB tethering on an iPhone, for a Mac or a Windows PC: https://getfastnet.com/blog/iphone-usb-tethering
 - Does USB tethering use hotspot data on iPhone? (yes): https://getfastnet.com/blog/does-usb-tethering-use-hotspot-data
 - iPhone hotspot keeps disconnecting, fixes for Mac and Windows: https://getfastnet.com/blog/iphone-hotspot-keeps-disconnecting
 - Get past a hotspot data limit on a Mac, five options compared: https://getfastnet.com/blog/get-past-hotspot-limit-mac
