@@ -27,7 +27,7 @@
     "name": "Paul Jiang"
   },
   "datePublished": "2026-11-24",
-  "dateModified": "2026-12-04",
+  "dateModified": "2026-12-08",
   "image": "https://getfastnet.com/og.png",
   "mainEntityOfPage": "https://getfastnet.com/blog/pairvpn-not-working",
   "publisher": {
@@ -59,7 +59,7 @@
       "name": "Is PairVPN shut down?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no official statement. The website is still online and the Android app is still on Google Play, but that build dates from September 2023, the iOS app is gone from the App Store, and the download page for the computer apps is offline."
+        "text": "There is no official statement. The website is still online and the Android app is still on Google Play, with a 2023 build, and the Windows installer is still on the site. The iPhone and Mac apps are gone from the App Store."
       }
     },
     {
@@ -67,7 +67,7 @@
       "name": "Will PairVPN come back to the App Store?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We do not know. As of December 4, 2026 nothing has been announced."
+        "text": "We do not know. As of December 8, 2026 nothing has been announced."
       }
     },
     {
@@ -84,6 +84,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It can, until an iOS update or a new device breaks it. If it will not connect, start the hotspot first, keep the iPhone's screen on with PairVPN in front, and check that the tunnel reads local."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does “Relay server needed but not running” mean in PairVPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PairVPN's website does not explain the message. Its FAQ says a connection is routed through one of PairVPN's own relay servers when the two devices cannot connect directly, so the message points to a direct link that failed and no relay to fall back on. Connect the computer to the iPhone's hotspot or USB tethering first, turn off other VPNs on both devices, and pair again."
       }
     }
   ]
@@ -175,11 +183,11 @@ footer a:hover { color: var(--text); }
 
 <article>
   <div class="container">
-    <div class="meta">November 24, 2026 &middot; 5 min read</div>
+    <div class="meta">November 24, 2026 &middot; updated December 8, 2026 &middot; 6 min read</div>
     <h1>PairVPN Not Working, or Missing From the App Store? Where Things Stand</h1>
     <aside class="fn-qa" aria-label="The short answer">
       <p class="fn-k">The short answer</p>
-      <p class="fn-a">PairVPN was removed from the iOS App Store in October 2026, and its Mac and Windows downloads are offline. A copy already on your iPhone may keep working, and the checklist below covers the usual connection problems.</p>
+      <p class="fn-a">PairVPN was removed from the App Store in October 2026, for iPhone and Mac alike. Its Windows installer is still on pairvpn.com. A copy already on your iPhone may keep working, and the checklist below covers the usual connection problems.</p>
       <p class="fn-a">If you need a computer online through your iPhone now, FastNet does that job on Mac and Windows, and it is still being updated. It does not do remote access to a home or office network.</p>
       <div class="fn-btns">
         <a class="fn-btn" href="/download" data-download="mac">Download for Mac &mdash; free</a>
@@ -190,11 +198,12 @@ footer a:hover { color: var(--text); }
     <p class="lede">People searching for this have one of two problems. Either the app cannot be found or installed any more, or it is installed and will not connect. The first has a simple cause: PairVPN was removed from the iOS App Store in October 2026. The second can often still be fixed, and the checklist is below.</p>
 
     <h2>PairVPN's status</h2>
-    <p>Checked on December 4, 2026:</p>
+    <p>Checked on December 8, 2026:</p>
     <div class="table-wrap"><table>
       <tr><th>Where</th><th>Status</th></tr>
       <tr><td>iOS App Store</td><td>Removed. The listing returns &ldquo;not found&rdquo; and Apple's lookup shows no result in the US or German stores.</td></tr>
-      <tr><td>Mac and Windows downloads</td><td>The download page on pairvpn.com returns &ldquo;not found&rdquo;.</td></tr>
+      <tr><td>Mac app</td><td>Removed with the iPhone app: PairVPN&rsquo;s install page sends Mac users to the same App Store listing.</td></tr>
+      <tr><td>Windows installer</td><td>Still linked from pairvpn.com/install, and the file is there. With an iPhone it needs the phone app.</td></tr>
       <tr><td>Google Play (Android)</td><td>Still listed, version 1.9.16, last updated September 15, 2023.</td></tr>
       <tr><td>Developer</td><td>The website is up, its copyright line ends at 2024, and there is no announcement.</td></tr>
     </table></div>
@@ -221,6 +230,17 @@ footer a:hover { color: var(--text); }
     </ol>
     <p>If it stopped working right after an iOS update, there may be nothing to fix on your side. The Android build dates from 2023 and nothing suggests the iPhone app is still maintained, so any iOS release can break it.</p>
 
+    <h2 id="relay-server">&ldquo;Relay server needed but not running&rdquo;</h2>
+    <p>PairVPN&rsquo;s website does not explain this message, so this section is put together from what its <a href="https://pairvpn.com/faq" rel="nofollow">FAQ</a> says about relays.</p>
+    <p>Normally the phone and the computer connect to each other directly. The FAQ says that when a direct connection is not possible, the connection is routed through one of PairVPN&rsquo;s own relay servers. Read that way, the message says two things: the direct link between your two devices failed, and there was no relay to fall back on. The relays are PairVPN&rsquo;s. There is nothing for you to install or start, and we could not find out whether they are still running.</p>
+    <p>What you can do is give the direct link every chance, so that no relay is needed:</p>
+    <ul>
+      <li><strong>Put the computer on the iPhone&rsquo;s own connection.</strong> Join the iPhone&rsquo;s Personal Hotspot or plug in for USB tethering, and check that a web page loads, before starting PairVPN. On another Wi-Fi network the two devices may not be able to reach each other.</li>
+      <li><strong>Turn off other VPNs</strong> on both devices. A VPN changes the route between them.</li>
+      <li><strong>Pair again.</strong> On the computer choose a new server and enter the new 6-digit code on the phone.</li>
+    </ul>
+    <p>If the message stays after that, the app is waiting for a server that only its developer can bring back, and nothing on your side will change it. FastNet, for comparison, has no relay at all: the computer and the iPhone talk to each other directly, over the cable or their own Wi-Fi link.</p>
+
     <h2>What to use, by setup</h2>
     <div class="table-wrap"><table>
       <tr><th>Your setup</th><th>What works now</th></tr>
@@ -241,20 +261,22 @@ footer a:hover { color: var(--text); }
       <p class="fn-fine"><a href="/pairvpn-alternative">FastNet next to PairVPN, point by point</a> &middot; <a href="/#demo">Watch the 84-second setup</a></p>
     </div>
 
-    <p class="note">Written by the FastNet developer. FastNet is not affiliated with or endorsed by PairVPN, which is named here only to identify the product being discussed. PairVPN facts were checked against its website, the App Store and Google Play on December 4, 2026.</p>
+    <p class="note">Written by the FastNet developer. FastNet is not affiliated with or endorsed by PairVPN, which is named here only to identify the product being discussed. PairVPN facts were checked against its website, the App Store and Google Play on December 8, 2026.</p>
     <h2>FAQ</h2>
     <h3>Why can't I find PairVPN in the App Store?</h3>
     <p>The iOS listing was removed in October 2026. The App Store page returns &ldquo;not found&rdquo; and there has been no announcement from the developer.</p>
     <h3>Is PairVPN shut down?</h3>
-    <p>There is no official statement. The website is still online and the Android app is still on Google Play, but that build dates from September 2023, the iOS app is gone from the App Store, and the download page for the computer apps is offline.</p>
+    <p>There is no official statement. The website is still online and the Android app is still on Google Play, with a 2023 build, and the Windows installer is still on the site. The iPhone and Mac apps are gone from the App Store.</p>
     <h3>Will PairVPN come back to the App Store?</h3>
-    <p>We do not know. As of December 4, 2026 nothing has been announced.</p>
+    <p>We do not know. As of December 8, 2026 nothing has been announced.</p>
     <h3>Can I move PairVPN to a new iPhone?</h3>
     <p>Usually not. Apps are downloaded again from the App Store when you set up a new iPhone, and PairVPN is no longer there to download.</p>
     <h3>Does PairVPN still work if it is already installed?</h3>
     <p>It can, until an iOS update or a new device breaks it. If it will not connect, start the hotspot first, keep the iPhone's screen on with PairVPN in front, and check that the tunnel reads local.</p>
+    <h3>What does &ldquo;Relay server needed but not running&rdquo; mean in PairVPN?</h3>
+    <p>PairVPN&rsquo;s website does not explain the message. Its FAQ says a connection is routed through one of PairVPN&rsquo;s own relay servers when the two devices cannot connect directly, so the message points to a direct link that failed and no relay to fall back on. Connect the computer to the iPhone&rsquo;s hotspot or USB tethering first, turn off other VPNs on both devices, and pair again.</p>
     <h2>The short version</h2>
-    <p>PairVPN is gone from the iOS App Store and its other downloads are offline, with no word from the developer. A copy you already have may keep working: do not delete it, and turn off app offloading. When it stops, <a href="/pairvpn-alternative">FastNet Connect + ProxyDeck</a> covers the Mac or Windows PC through an iPhone case.</p>
+    <p>PairVPN is gone from the App Store, for iPhone and Mac, with no word from the developer. A copy you already have may keep working: do not delete it, and turn off app offloading. When it stops, <a href="/pairvpn-alternative">FastNet Connect + ProxyDeck</a> covers the Mac or Windows PC through an iPhone case.</p>
     <p class="note">Related: <a href="/pairvpn-alternative">PairVPN alternative for Mac + iPhone</a> &middot; <a href="/blog/pairvpn-windows-alternative">PairVPN on Windows with an iPhone</a> &middot; <a href="/pdanet-alternative">Where PdaNet+ stands</a>.</p>
   </div>
 </article>

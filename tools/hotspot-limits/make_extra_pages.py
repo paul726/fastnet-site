@@ -10,7 +10,9 @@ Rates in the calculator are published figures, read on 2026-12-04:
 Netflix (help.netflix.com/en/node/87), Microsoft's bandwidth table for Teams
 (learn.microsoft.com/en-us/microsoftteams/prepare-network) and Spotify
 (support.spotify.com/us/article/audio-quality). PairVPN's status was checked
-the same day (App Store page, Apple lookup, pairvpn.com/download, Google Play).
+the same day (App Store page, Apple lookup, pairvpn.com/download, Google Play)
+and again on 2026-12-08, when pairvpn.com/install was read too: it sends Mac
+users to the App Store listing and still links a Windows installer.
 """
 import sys
 from pathlib import Path
@@ -157,35 +159,35 @@ def calculator():
 def pairvpn_downloads():
     url = "https://getfastnet.com/blog/pairvpn-ipa-dmg-download"
     title = "PairVPN IPA and Mac DMG Download: Where They Went | FastNet"
-    desc = ("No official PairVPN IPA or Mac DMG download is left: the App Store listing is gone and the developer's "
-            "download page returns 404. Checked December 4, 2026.")
+    desc = ("No official PairVPN IPA or Mac download is left: the App Store listing for iPhone and Mac is gone. "
+            "The Windows installer is still on pairvpn.com.")
     faq = [
         ("Where can I download the PairVPN IPA?",
          "Nowhere official. Apple does not offer IPA files for download, the App Store listing was removed in October 2026, and we know of no IPA published by the developer. IPA files on third-party sites come from unknown builders."),
         ("Where is the PairVPN Mac download (DMG)?",
-         "The Mac client was only ever distributed from pairvpn.com/download, and that page returns 404 as of December 4, 2026. The Windows client was on the same page."),
+         "There is none. PairVPN's install page sends Mac users to the App Store, to the same listing as the iPhone app, and that listing is gone. We found no DMG on the developer's site, and the address pairvpn.com/download returns 404. The Windows installer was still linked from pairvpn.com/install on December 8, 2026."),
         ("Is it safe to install a PairVPN IPA or DMG from a mirror site?",
          "It is a real risk. A VPN app sees all of your traffic, and a file from an unknown builder may have been changed. A dead app with people still searching for it is an easy thing to wrap malware in."),
         ("Does the PairVPN Mac app work without the iPhone app?",
          "Not with an iPhone. PairVPN needs its server app running on the phone, and that app can no longer be installed from the App Store. The Android app is still on Google Play, last updated September 15, 2023."),
         ("Will PairVPN come back?",
-         "Unknown. As of December 4, 2026 the developer has announced nothing, and the copyright line on its website ends at 2024."),
+         "Unknown. As of December 8, 2026 the developer has announced nothing, and the copyright line on its website ends at 2024."),
     ]
-    status = m.table(["Download", "Status on December 4, 2026"], [
+    status = m.table(["Download", "Status on December 8, 2026"], [
         ["iPhone app (App Store)", "Removed. The listing returns &ldquo;not found&rdquo; and Apple&rsquo;s lookup shows nothing in the US, UK or German stores."],
         ["IPA file", "Not offered officially. Apple does not hand out IPA files."],
-        ["Mac client (DMG)", "The developer&rsquo;s download page returns 404. It was the only official source."],
-        ["Windows client", "Same download page, also gone."],
+        ["Mac app", "Removed with the iPhone app: PairVPN&rsquo;s install page sends Mac users to the same App Store listing. We found no DMG on the developer&rsquo;s site, and pairvpn.com/download returns 404."],
+        ["Windows client", "Still downloadable: pairvpn.com/install links a Windows installer and the file is there. With an iPhone it needs the phone app, which can no longer be installed."],
         ["Android app (Google Play)", "Still listed, last updated September 15, 2023."]])
     faq_html = "\n".join(f"    <h3>{m.esc(q)}</h3>\n    <p>{m.esc(a)}</p>" for q, a in faq)
     body = f"""    <h1>PairVPN IPA and Mac DMG: where the downloads went</h1>
     <aside class="fn-qa" aria-label="The short answer">
       <p class="fn-k">The short answer</p>
-      <p class="fn-a">There is no official download left for an iPhone or a Mac. The App Store listing was removed in October 2026, and the page that hosted the Mac and Windows clients returns 404. Files offered on mirror sites are from unknown builders. If PairVPN is still installed on your devices, keep it: it cannot be reinstalled.</p>
+      <p class="fn-a">There is no official download left for an iPhone or a Mac. PairVPN&rsquo;s install page sends both to one App Store listing, and that listing was removed in October 2026. The Windows installer is still on pairvpn.com, but with an iPhone it has nothing to connect to. Files offered on mirror sites are from unknown builders. If PairVPN is still installed on your iPhone or Mac, keep it: it cannot be reinstalled.</p>
       <p class="fn-a">If you used PairVPN to get a Mac or a Windows PC online through your iPhone, FastNet does that job and is maintained. It runs free for your first 2 hours of connected time, so you can check it on your carrier before paying.</p>
 {m.CTA}
     </aside>
-    <p class="lede">People are still searching for a PairVPN IPA and for the Mac DMG. This page says plainly what exists and what does not, as checked on December 4, 2026.</p>
+    <p class="lede">People are still searching for a PairVPN IPA and for the Mac DMG. This page says plainly what exists and what does not, as checked on December 8, 2026.</p>
 
     <h2>What is still available</h2>
 {status}
@@ -212,7 +214,8 @@ def pairvpn_downloads():
     page = m.shell(url, title, desc, "PairVPN IPA and Mac DMG: where the downloads went",
                    "PairVPN IPA and Mac DMG: where the downloads went", 3, body, faq)
     page = page.replace(f'<div class="meta">Checked {m.CHECKED} &middot; 3 min read</div>',
-                        '<div class="meta">December 4, 2026 &middot; 3 min read</div>')
+                        '<div class="meta">December 4, 2026 &middot; updated December 8, 2026 &middot; 3 min read</div>')
+    page = page.replace('"dateModified": "2026-12-04"', '"dateModified": "2026-12-08"')
     (SITE / "blog/pairvpn-ipa-dmg-download.html").write_text(page)
     print("pairvpn downloads", len(page), "bytes | title", len(title), "| description", len(desc))
 
