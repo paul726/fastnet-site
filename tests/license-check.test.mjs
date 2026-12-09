@@ -147,7 +147,88 @@ assert.equal([...env.LICENSES.map.keys()].filter((k) => k.startsWith('m:gift-man
 assert.equal((await post(req(good), { LICENSE_PUBLIC_KEY: publicB64 })).status, 503);
 assert.equal((await check.onRequest({ request: new Request('https://x/api/license-check') })).status, 405);
 
-// The built-in public key is the one the apps ship: a key signed by anyone else fails against it.
+// The built-in public keys are the ones the apps ship: a key signed by anyone else fails against them.
 assert.equal(await check.readLicense(good), null);
+assert.equal(check.PUBLIC_KEYS_B64.length, 2, 'two keys during the rotation');
+assert.equal(check.PUBLIC_KEYS_B64[0], 'J6CgowtU/D91m/L6upG4qLKtE3q/woCT+zy3KLuHDrs=', 'the new key first');
+assert.ok(check.PUBLIC_KEYS_B64.includes('ht+IgkW7v9VMq2XNXDUwuP8Ihw8/zKSIZcDkzEDHjBM='), 'the old key still accepted');
+
+// ---- Signing-key rotation -------------------------------------------------
+// Two pairs of our own: "v2" (new) and "v1" (retiring). Stripe, stubbed again:
+// which checkout sessions exist, paid, and bought with which email.
+const newPair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+const pemOf = async (p) => `-----BEGIN PRIVATE KEY-----\n${Buffer.from(await crypto.subtle.exportKey('pkcs8', p.privateKey)).toString('base64')}\n-----END PRIVATE KEY-----`;
+const rawOf = async (p) => Buffer.from(await crypto.subtle.exportKey('raw', p.publicKey)).toString('base64');
+const newPem = await pemOf(newPair), newB64 = await rawOf(newPair);
+const oldPem = pem, oldB64 = publicB64;   // the pair used above plays v1
+
+const sessions = new Map([
+  ['cs_real', { payment_status: 'paid', email: 'real@example.com' }],
+  ['cs_unpaid', { payment_status: 'unpaid', email: 'unpaid@example.com' }],
+]);
+const lookups = { down: false, calls: 0 };
+globalThis.fetch = async (url) => {
+  lookups.calls++;
+  if (lookups.down) return new Response(JSON.stringify({ error: { message: 'unavailable' } }), { status: 503 });
+  const u = new URL(url);
+  if (u.pathname.startsWith('/v1/checkout/sessions/')) {
+    const id = decodeURIComponent(u.pathname.split('/').pop());
+    const s = sessions.get(id);
+    if (!s) return new Response(JSON.stringify({ error: { message: 'No such checkout.session' } }), { status: 404 });
+    return new Response(JSON.stringify({ id, payment_intent: 'pi_' + id, payment_status: s.payment_status,
+      customer_details: { email: s.email } }));
+  }
+  if (u.pathname === '/v1/charges') return new Response(JSON.stringify({ data: [{ refunded: false }] }));
+  return new Response('{}', { status: 404 });
+};
+
+const rot = (more = {}) => ({ LICENSES: new FakeKV(), STRIPE_SECRET_KEY: 'test',
+  LICENSE_PUBLIC_KEY: `${newB64},${oldB64}`, LICENSE_LEGACY_KEYS: oldB64, ...more });
+const askRot = (key, e) => ask(req(key), e);
+
+const newReal = await mintLicense(newPem, 'real@example.com', 'cs_real', 1700000000);
+const oldReal = await mintLicense(oldPem, 'real@example.com', 'cs_real', 1700000000);
+const oldForged = await mintLicense(oldPem, 'thief@example.com', 'cs_made_up', 1700000000);
+const oldWrongEmail = await mintLicense(oldPem, 'thief@example.com', 'cs_real', 1700000000);
+const oldUnpaid = await mintLicense(oldPem, 'unpaid@example.com', 'cs_unpaid', 1700000000);
+const oldGift = await mintLicense(oldPem, 'friend@example.com', 'gift-friend', 1700000000);
+const newGift = await mintLicense(newPem, 'friend@example.com', 'gift-friend2', 1700000000);
+const stranger = await mintLicense(await pemOf(await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])),
+  'x@example.com', 'cs_real', 1700000000);
+
+// Phase 1 (not strict): either key is good, a stranger's is not.
+const e1 = rot();
+assert.equal((await askRot(newReal, e1)).status, 'ok', 'new-key license');
+assert.equal((await askRot(oldForged, e1)).status, 'ok', 'phase 1 does not judge old-key orders');
+assert.equal((await askRot(stranger, e1)).status, 'invalid', 'a key we never shipped');
+const rotLic = await check.readLicense(oldReal, [newB64, oldB64]);
+assert.equal(rotLic.signedWith, oldB64, 'the verifying key is reported');
+assert.ok(!Object.keys(rotLic).includes('signedWith'), 'and kept out of anything serialised');
+
+// Phase 2 (strict): old-key licenses must name a real paid order bought with that email.
+const e2 = rot({ LEGACY_KEY_STRICT: '1' });
+assert.equal((await askRot(newReal, e2)).status, 'ok', 'new-key licenses are never second-guessed');
+assert.equal((await askRot(newGift, e2)).status, 'ok', 'nor are new-key gifts');
+assert.equal((await askRot(oldReal, e2)).status, 'ok', 'a real old-key purchase');
+assert.deepEqual(await askRot(oldForged, e2), { http: 200, status: 'invalid', machines: 0 }, 'an order Stripe never saw');
+assert.ok(![...e2.LICENSES.map.keys()].some((k) => k.startsWith('m:cs_made_up:')), 'a forged key leaves no machine record');
+assert.equal((await askRot(oldWrongEmail, e2)).status, 'invalid', 'a real order, someone else\'s email');
+assert.equal((await askRot(oldUnpaid, e2)).status, 'invalid', 'an order never paid');
+assert.equal((await askRot(oldGift, e2)).status, 'invalid', 'an old-key gift nobody vouched for');
+await e2.LICENSES.put('legacy-ok:gift-friend', '1');
+assert.equal((await askRot(oldGift, e2)).status, 'ok', 'a vouched-for old-key gift');
+
+// The verdict is kept, so the daily checks of one license cost one Stripe lookup.
+const lookupsBefore = lookups.calls;
+assert.equal((await askRot(oldForged, e2)).status, 'invalid');
+assert.equal(lookups.calls, lookupsBefore, 'cached verdict, Stripe not asked');
+
+// Stripe down: no verdict, the customer carries on, and nothing is cached.
+const e3 = rot({ LEGACY_KEY_STRICT: '1' });
+lookups.down = true;
+assert.equal((await askRot(oldForged, e3)).status, 'ok', 'Stripe unreachable never cuts anyone off');
+assert.ok(![...e3.LICENSES.map.keys()].some((k) => k.startsWith('legacy:')), 'no verdict cached');
+lookups.down = false;
+assert.equal((await askRot(oldForged, e3)).status, 'invalid', 'asked again once Stripe answers');
 
 console.log('license-check: all passed');

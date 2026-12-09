@@ -50,7 +50,11 @@ export async function stripeGet(env, path) {
     },
   });
   const body = await res.json();
-  if (!res.ok) throw new Error((body.error && body.error.message) || 'Stripe HTTP ' + res.status);
+  if (!res.ok) {
+    const err = new Error((body.error && body.error.message) || 'Stripe HTTP ' + res.status);
+    err.status = res.status;   // license-check tells "no such order" (404) from "Stripe is down"
+    throw err;
+  }
   return body;
 }
 

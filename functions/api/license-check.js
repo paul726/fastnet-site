@@ -24,12 +24,26 @@
 // address, no email. A computer not seen for 400 days drops out of the count.
 //
 // Env: LICENSES (KV), STRIPE_SECRET_KEY. LICENSE_PUBLIC_KEY (base64, raw
-// Ed25519) overrides the built-in key; the tests use it.
+// Ed25519; several may be given, comma-separated) overrides the built-in keys,
+// and LICENSE_LEGACY_KEYS names which of them are retiring; the tests use both.
+//
+// Signing-key rotation, December 2026: the v1 private key may have been copied
+// off the build Mac, so anyone holding it could sign licenses of their own.
+// Keys signed with v1 stay good while customers move over. Once the server
+// signs with v2, set LEGACY_KEY_STRICT=1: a v1 key then also has to name a real
+// paid Stripe order bought with the same email, or be vouched for with a
+// 'legacy-ok:<order>' KV entry (gifts and hand-made licenses), else it is
+// answered 'invalid'. If Stripe cannot be asked, there is no verdict.
 
 import { stripeGet } from './license.js';
 
-// The public half of the signing key, as shipped in the apps.
-const PUBLIC_KEY_B64 = 'ht+IgkW7v9VMq2XNXDUwuP8Ihw8/zKSIZcDkzEDHjBM=';
+// The public halves of the signing keys, as shipped in the apps, newest first.
+// FastNetConnect/LicenseManager.swift and the Windows client keep the same list.
+const KEY_V2_B64 = 'J6CgowtU/D91m/L6upG4qLKtE3q/woCT+zy3KLuHDrs=';
+const KEY_V1_B64 = 'ht+IgkW7v9VMq2XNXDUwuP8Ihw8/zKSIZcDkzEDHjBM=';   // retiring
+export const PUBLIC_KEYS_B64 = [KEY_V2_B64, KEY_V1_B64];
+const LEGACY_KEYS_B64 = [KEY_V1_B64];
+const LEGACY_CACHE_SECONDS = 30 * 86400;
 // Every key issued so far says 'fastnet-mac'; the Windows client also accepts
 // 'fastnet-windows', so the check does too.
 const PRODUCTS = new Set(['fastnet-mac', 'fastnet-windows']);
@@ -54,22 +68,61 @@ function b64urlDecode(s) {
   try { return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); } catch { return null; }
 }
 
-// The license inside a key whose signature is ours, or null.
-export async function readLicense(rawKey, publicKeyB64 = PUBLIC_KEY_B64) {
+const keyList = (v) => (Array.isArray(v) ? v : String(v).split(',')).map((k) => k.trim()).filter(Boolean);
+
+// The license inside a key whose signature is ours, or null. The base64 of the
+// public key that verified it is kept on the result as `signedWith` (not
+// enumerable, so it never ends up in anything stored).
+export async function readLicense(rawKey, publicKeysB64 = PUBLIC_KEYS_B64) {
   const parts = String(rawKey).replace(/\s+/g, '').split('.');
   if (parts.length !== 2) return null;
   const payload = b64urlDecode(parts[0]);
   const sig = b64urlDecode(parts[1]);
   if (!payload || !sig || sig.length !== 64) return null;
-  const pub = await crypto.subtle.importKey(
-    'raw', Uint8Array.from(atob(publicKeyB64), (c) => c.charCodeAt(0)), { name: 'Ed25519' }, false, ['verify']);
-  if (!(await crypto.subtle.verify({ name: 'Ed25519' }, pub, sig, payload))) return null;
+  let signedWith = null;
+  for (const b64 of keyList(publicKeysB64)) {
+    let pub;
+    try {
+      pub = await crypto.subtle.importKey(
+        'raw', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { name: 'Ed25519' }, false, ['verify']);
+    } catch { continue; }
+    if (await crypto.subtle.verify({ name: 'Ed25519' }, pub, sig, payload)) { signedWith = b64; break; }
+  }
+  if (!signedWith) return null;
   let lic;
   try { lic = JSON.parse(new TextDecoder().decode(payload)); } catch { return null; }
   if (!lic || typeof lic !== 'object' || !PRODUCTS.has(lic.product)) return null;
   if (typeof lic.order !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(lic.order)) return null;
   if (typeof lic.exp === 'number' && Date.now() / 1000 >= lic.exp) return null;
+  Object.defineProperty(lic, 'signedWith', { value: signedWith, enumerable: false });
   return lic;
+}
+
+// Only asked in strict mode, for a key signed with a retiring key: true when
+// the order it names cannot be a real purchase by that buyer. Stripe being
+// unreachable is no verdict (false), and nothing is kept, so the next check
+// asks again.
+async function isForgedLegacy(env, lic) {
+  if (await env.LICENSES.get('legacy-ok:' + lic.order)) return false;   // vouched for by hand
+  if (!lic.order.startsWith('cs_')) return true;   // gifts must be vouched for
+  const cacheKey = 'legacy:' + lic.order + ':' + (await sha256(String(lic.email || '').trim().toLowerCase()));
+  const cached = await env.LICENSES.get(cacheKey);
+  if (cached === '0' || cached === '1') return cached === '1';
+  let forged;
+  try {
+    const session = await stripeGet(env, 'checkout/sessions/' + encodeURIComponent(lic.order));
+    const paid = session.payment_status === 'paid' || session.payment_status === 'no_payment_required';
+    const email = String((session.customer_details && session.customer_details.email) || '').trim().toLowerCase();
+    forged = !paid || email !== String(lic.email || '').trim().toLowerCase();
+  } catch (e) {
+    if (e.status !== 404) {
+      console.error('license-check: legacy-key lookup failed:', e.message);
+      return false;
+    }
+    forged = true;   // Stripe has no such checkout session
+  }
+  await env.LICENSES.put(cacheKey, forged ? '1' : '0', { expirationTtl: LEGACY_CACHE_SECONDS });
+  return forged;
 }
 
 async function isRevoked(env, lic) {
@@ -151,8 +204,12 @@ export async function onRequestPost({ request, env }) {
   }
 
   // Nothing is looked up or stored for a key we did not sign.
-  const lic = await readLicense(key, env.LICENSE_PUBLIC_KEY || PUBLIC_KEY_B64);
+  const lic = await readLicense(key, env.LICENSE_PUBLIC_KEY || PUBLIC_KEYS_B64);
   if (!lic) return json(200, { status: 'invalid', machines: 0 });
+  const legacy = keyList(env.LICENSE_LEGACY_KEYS || LEGACY_KEYS_B64).includes(lic.signedWith);
+  if (legacy && env.LEGACY_KEY_STRICT === '1' && await isForgedLegacy(env, lic)) {
+    return json(200, { status: 'invalid', machines: 0 });
+  }
 
   const machines = await recordMachine(env, lic, machine, platform, version, new Date());
   if (await isRevoked(env, lic)) return json(200, { status: 'revoked', machines });
